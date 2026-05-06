@@ -10,4 +10,7 @@ destroy:
 	rm -rf esphome/certs
 
 compile:
-	esphome --verbose compile esphome/temp1.yaml
+	docker run --rm \
+		-v "{{justfile_directory()}}/esphome:/config" \
+		ghcr.io/esphome/esphome \
+		--verbose compile temp1.yaml
