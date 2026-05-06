@@ -10,4 +10,4 @@ destroy:
 	rm -rf esphome/certs
 
 compile:
-	esphome compile esphome/temp1.yaml
+	esphome --verbose compile esphome/temp1.yaml

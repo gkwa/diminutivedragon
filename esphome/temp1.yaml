@@ -20,7 +20,7 @@ mqtt:
   client_id: temp1_kitchen
   certificate_authority: certs/AmazonRootCA1.pem
   client_certificate: certs/device-cert.pem
-  client_key: certs/device-key.pem
+  client_certificate_key: certs/device-key.pem
   on_message:
     - topic: dt/temp-1/temp1_kitchen/command
       then:
