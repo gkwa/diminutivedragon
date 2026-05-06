@@ -1,0 +1,53 @@
+esphome:
+  name: temp1_kitchen
+  friendly_name: "Apollo TEMP-1 Kitchen"
+
+esp32:
+  board: esp32-c3-devkitm-1
+  variant: esp32c3
+  framework:
+    type: esp-idf
+
+# You must provide your wifi credentials in a secrets.yaml file in this directory
+# or replace these placeholders.
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+mqtt:
+  broker: !secret aws_iot_endpoint
+  port: 8883
+  client_id: temp1_kitchen
+  certificate_authority: certs/AmazonRootCA1.pem
+  client_certificate: certs/device-cert.pem
+  client_key: certs/device-key.pem
+  on_message:
+    - topic: dt/temp-1/temp1_kitchen/command
+      then:
+        - logger.log: "Received command"
+
+sensor:
+  - platform: dallas_temp
+    one_wire_id: bus_a
+    index: 0
+    name: "Temperature Probe"
+    update_interval: 60s
+    on_value:
+      then:
+        - mqtt.publish:
+            topic: dt/temp-1/temp1_kitchen/telemetry
+            payload: !lambda |-
+              char buf[128];
+              snprintf(buf, sizeof(buf), "{\"device_id\":\"temp1_kitchen\", \"timestamp\": %lld, \"temperature\": %.2f}", id(sntp_time).now().timestamp, x);
+              return std::string(buf);
+
+one_wire:
+  - platform: gpio
+    pin: GPIO6
+    id: bus_a
+
+time:
+  - platform: sntp
+    id: sntp_time
+
+logger:
