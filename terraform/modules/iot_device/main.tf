@@ -19,7 +19,7 @@ resource "aws_iot_policy" "this" {
         Resource = ["arn:aws:iot:*:*:client/${var.device_id}"]
       },
       {
-        Action = ["iot:Publish"]
+        Action = ["iot:Publish", "iot:RetainPublish"]
         Effect = "Allow"
         Resource = [
           "arn:aws:iot:*:*:topic/dt/temp-1/${var.device_id}/telemetry",
