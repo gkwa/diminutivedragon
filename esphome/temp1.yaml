@@ -52,4 +52,7 @@ time:
 
 api:
 
+ota:
+  - platform: esphome
+
 logger:
