@@ -1,3 +1,6 @@
+default:
+	just --list
+
 deploy:
 	cd terraform && terraform init && terraform apply -auto-approve
 	mkdir -p esphome/certs
