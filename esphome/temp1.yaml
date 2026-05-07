@@ -50,4 +50,6 @@ time:
   - platform: sntp
     id: sntp_time
 
+api:
+
 logger:
