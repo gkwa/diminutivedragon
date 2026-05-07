@@ -2,51 +2,66 @@
 
 Direct-to-AWS telemetry for Apollo TEMP-1 using ESPHome and AWS IoT Core.
 
-## Project Status: ACTIVE (Testing Phase)
+## Motivation
 
-AWS infrastructure is deployed and certificates are in place.
-Goal: get temp1_kitchen device talking to AWS IoT Core.
+The Apollo TEMP-1 is an ESP32-C3 temperature sensor.
+This project provisions the AWS backend and builds firmware so the device
+publishes temperature readings directly to AWS IoT Core over MQTT/TLS,
+which routes them into DynamoDB for storage.
 
-## Current State
+## Architecture
 
-- AWS Infrastructure: deployed (IoT thing, certificate, policy, DynamoDB, topic rule)
-- Certificates: extracted to `esphome/certs/` (device-cert.pem, device-key.pem, AmazonRootCA1.pem)
-- Secrets: `esphome/secrets.yaml` populated with WiFi credentials and IoT endpoint
-- Firmware: not yet compiled or flashed
+- Device authenticates to AWS IoT Core using mutual TLS (device certificate + private key + Amazon Root CA)
+- Temperature readings publish to `dt/temp-1/{device_id}/telemetry`
+- An IoT topic rule routes all telemetry into a DynamoDB table (`temp1_telemetry`)
+- The device can receive commands on `dt/temp-1/{device_id}/command`
 
-## Known Issue: IoT Policy Missing Command Topic Permissions
+## Repository Structure
 
-The device config (`temp1.yaml`) subscribes to `dt/temp-1/temp1_kitchen/command`, but the
-IoT policy in `terraform/modules/iot_device/main.tf` only allows Subscribe/Receive on
-`$aws/things/temp1_kitchen/shadow/*` topics.
+```
+terraform/          AWS infrastructure (IoT thing, certificate, policy, DynamoDB, topic rule)
+  modules/
+    iot_core/       Shared resources: DynamoDB table, IAM role, topic rule
+    iot_device/     Per-device resources: IoT thing, certificate, policy
+esphome/
+  temp1.yaml        ESPHome firmware config for the TEMP-1 device
+  secrets.yaml      WiFi credentials and IoT endpoint (not committed)
+  certs/            Device certificate, private key, Amazon Root CA (not committed)
+```
 
-This will cause subscription to the command topic to be rejected by AWS.
-For now this only affects inbound commands; telemetry publish should still work.
+## Workflow
 
-## Next Steps
+### 1. Provision Infrastructure and Extract Certificates
+```bash
+just deploy
+```
 
-### 1. Compile Firmware
+This runs `terraform apply`, then extracts the device certificate, private key, and Amazon Root CA
+into `esphome/certs/` so the firmware build can embed them.
+
+### 2. Populate Secrets
+Create `esphome/secrets.yaml`:
+```yaml
+wifi_ssid: "YOUR_WIFI_NAME"
+wifi_password: "YOUR_WIFI_PASSWORD"
+aws_iot_endpoint: "YOUR_ENDPOINT.iot.us-west-2.amazonaws.com"
+```
+
+The IoT endpoint is visible in the AWS IoT Core console under Settings.
+
+### 3. Compile Firmware
 ```bash
 just compile
 ```
 
-### 2. Flash Device
-Connect the Apollo TEMP-1 via USB. ESPHome OTA or serial flash:
+Runs the ESPHome Docker image against `temp1.yaml`.
+
+### 4. Flash the Device
+Connect the Apollo TEMP-1 via USB and upload the built firmware.
+
+### 5. Tear Down
 ```bash
-esphome upload esphome/temp1.yaml
+just destroy
 ```
-(No `just flash` target yet — add one once compile is confirmed working.)
 
-### 3. Verify Connectivity
-Check AWS IoT Core MQTT test client for messages on `dt/temp-1/temp1_kitchen/telemetry`.
-Check DynamoDB table `temp1_telemetry` for incoming rows.
-
-### 4. Fix Command Topic Policy (optional)
-Add Subscribe/Receive permissions for `dt/temp-1/temp1_kitchen/command` to
-`terraform/modules/iot_device/main.tf` then run `just deploy`.
-
-## Management Commands
-
-- `just deploy`: Provision infrastructure and extract local certificates.
-- `just compile`: Build the ESPHome firmware via Docker.
-- `just destroy`: Tear down all AWS resources and clean up local certs.
+Removes all AWS resources and deletes local certs.
