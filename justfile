@@ -18,8 +18,13 @@ compile:
 		ghcr.io/esphome/esphome \
 		--verbose compile temp1.yaml
 
+# device defaults to mDNS hostname after first flash; override with: just upload device=<ip>
+# On first flash (before our firmware runs), use: just upload device=apollo-temp-1-r2-2ba3fc.local
+# If upload fails, the device IP may have changed — check router DHCP leases.
+device := "temp1-kitchen.local"
+
 upload:
 	docker run --rm \
 		-v "{{justfile_directory()}}/esphome:/config" \
 		ghcr.io/esphome/esphome \
-		upload temp1.yaml --device 192.168.1.113
+		upload temp1.yaml --device {{device}}
