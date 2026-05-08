@@ -20,9 +20,11 @@ The session was spent isolating the root cause:
 - Confirmed the problem is isolated to the ESP32's mbedtls 3.x TLS 1.2 implementation.
 - Added `CONFIG_MBEDTLS_DEBUG: "y"` and `CONFIG_MBEDTLS_DEBUG_LEVEL: "4"` to sdkconfig_options
   in temp1.yaml to enable verbose TLS handshake logging on next compile.
+- Compiled the mbedtls debug firmware successfully (config_hash=0x6099544f,
+  build_time=2026-05-08 16:52:45). Full rebuild took ~32 minutes due to sdkconfig change.
 
-The mbedtls debug firmware has not been compiled or uploaded yet.
-That is the immediate next step.
+The debug firmware has not been uploaded to the device yet.
+That is the immediate next step: `just upload device=192.168.1.113`, then read the logs.
 
 ---
 
