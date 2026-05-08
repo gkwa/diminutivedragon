@@ -21,6 +21,7 @@ mqtt:
   certificate_authority: !secret aws_ca_cert
   client_certificate: !secret aws_device_cert
   client_certificate_key: !secret aws_device_key
+  discovery: false
 
 api:
 

@@ -65,17 +65,17 @@ aws_device_cert: |
   ...content of esphome/certs/device-cert.pem...
   -----END CERTIFICATE-----
 aws_device_key: |
-  -----BEGIN EC PRIVATE KEY-----
-  ...content of esphome/certs/device-key.pem...
-  -----END EC PRIVATE KEY-----
+  -----BEGIN PRIVATE KEY-----
+  ...content of esphome/certs/device-key.pem (PKCS#8 format)...
+  -----END PRIVATE KEY-----
 ```
 
 The IoT endpoint is visible in the AWS IoT Core console under Settings.
 The cert and key come from `esphome/certs/device-cert.pem` and `esphome/certs/device-key.pem`
 (written by `just deploy`).
 
-Important: if secrets.yaml still has old RSA credentials after switching to ECDSA, the TLS
-handshake will fail with error 0x8008 even though TCP connects successfully.
+The private key must be in PKCS#8 format (`BEGIN PRIVATE KEY`), not SEC1 format (`BEGIN EC PRIVATE KEY`).
+Terraform outputs PKCS#8 directly; no conversion is needed.
 Always refresh secrets.yaml after a fresh `just deploy`.
 
 ### 3. Compile Firmware
@@ -131,34 +131,67 @@ Removes all AWS resources and deletes local certs.
 
 ## Speeding Up Builds
 
-Build cache is persisted via `-v "$HOME/.platformio:/root/.platformio"` in the compile recipe.
-This avoids a multi-minute full rebuild on every compile.
-The `~/.platformio` directory will grow to 2-4 GB as toolchains accumulate.
-Delete it with `rm -rf ~/.platformio` to reclaim disk space; it re-downloads on next compile.
+Two directories are volume-mounted into Docker to persist state between builds:
+
+- `~/.platformio` — ESP-IDF toolchain, libraries, and package cache (~2-4 GB).
+  Delete with `rm -rf ~/.platformio` to reclaim disk; it re-downloads on next compile.
+- `esphome/.esphome/` — ESPHome/PlatformIO build output (compiled objects, sdkconfig, firmware ELF).
+  This is what makes incremental recompiles fast: only changed source files are rebuilt.
+  It is inside the repo directory and excluded from git via `.gitignore`.
+
+Both mounts are already wired up in the `compile` and `upload` justfile recipes.
+If you see a full rebuild when you expected incremental, check that neither directory was deleted.
 
 ## Current Status (2026-05-08)
 
-The device is running stably (no crash-loops).
+The device is running stably at `192.168.1.113` (no crash-loops).
 
-The WDT timeout was increased to 30s (`CONFIG_ESP_TASK_WDT_TIMEOUT_S: "30"`) which resolved the
-deterministic crash that occurred immediately after WiFi connected.
-Terraform was also switched to ECDSA (P-256) certificates, which are much faster to handshake
-on the ESP32-C3 RISC-V core (~1s vs ~10s for RSA-2048).
+Resolved issues:
+- WDT crash on WiFi connect: fixed by increasing `CONFIG_ESP_TASK_WDT_TIMEOUT_S` to `"30"`.
+- Slow TLS: fixed by switching Terraform to ECDSA P-256 certs (was RSA-2048).
+- Stale credentials: `esphome/secrets.yaml` now contains the current ECDSA cert and PKCS#8 key.
+  The cert fingerprint matches AWS cert ID `bad44167c49562987b452241d7cb6e55bfcb7d94a0f45bbcdd70531afbbb31cb`.
 
-Current blocker: MQTT TLS handshake fails with error `0x8008` (ESP_ERR_MBEDTLS_SSL_HANDSHAKE_FAILED).
-The TCP connection to AWS IoT Core succeeds but the TLS handshake is rejected immediately (EOF from server).
-The likely cause is stale RSA credentials in secrets.yaml: after the latest `just deploy` provisioned
-new ECDSA certs, the firmware was recompiled but secrets.yaml was not updated with the new cert/key.
-AWS rejects the old certificate because the IoT thing was destroyed and recreated.
+Current blocker: MQTT TLS handshake still fails with error `0x8008`
+(`ESP_ERR_MBEDTLS_SSL_HANDSHAKE_FAILED`).
+
+The failure pattern is: TCP connects, MQTT CONNACK(0) received, then immediate EOF from AWS.
+This means AWS accepts the connection at the protocol level but then closes it — likely a TLS
+session-layer issue after the application-level CONNECT/CONNACK exchange.
+
+Confirmed working from outside the device:
+`mosquitto_pub` using the identical cert (`esphome/certs/device-cert.pem`) and the same
+client ID (`temp1_kitchen`) connects successfully and publishes to the same topic.
+This proves AWS configuration (cert, policy, thing, topic rule) is 100% correct.
+The problem is isolated to the ESP32's mbedtls 3.x TLS 1.2 implementation.
+
+Things already tried that did not fix it:
+- Switched from RSA-2048 cert to ECDSA P-256 cert.
+- Converted private key from SEC1 format to PKCS#8 format.
+- Added `skip_cert_cn_check: true` to firmware MQTT config (still in place for debugging).
+
+What is in `esphome/temp1.yaml` right now (pending compile + upload):
+- `CONFIG_MBEDTLS_DEBUG: "y"` and `CONFIG_MBEDTLS_DEBUG_LEVEL: "4"` added to sdkconfig_options.
+  This will emit verbose TLS handshake detail in device logs.
+  These debug flags have NOT been compiled/uploaded to the device yet — this is the immediate next step.
+
+Dallas temperature sensor: still reports "Found no devices!" on GPIO6.
+The 1-wire pullup is enabled in firmware.
+Physical wiring likely needs to be checked.
 
 ## Next Steps
 
-1. Update `esphome/secrets.yaml` with the new ECDSA cert and key from `esphome/certs/`
-2. Run `just compile` to bake the new credentials into the firmware
-3. Run `just upload device=192.168.1.113` to flash the device
-4. Run `just logs device=192.168.1.113` and confirm MQTT connects without error
-5. Verify temperature readings appear in DynamoDB (`temp1_telemetry` table)
-
-Also: the Dallas temperature sensor reports "Found no devices!" on GPIO6.
-The 1-wire pullup is enabled in firmware (`mode: input: true, pullup: true`).
-If the sensor still does not enumerate after the firmware update, check the physical wiring.
+1. Run `just compile` — firmware already has mbedtls debug logging enabled in `temp1.yaml`.
+2. Run `just upload device=192.168.1.113`.
+3. Run `just logs device=192.168.1.113` and look for the TLS handshake detail lines.
+   Specifically: which cipher suite mbedtls selects, what the server's Certificate Request
+   contains, and at which `mbedtls_ssl_handshake` step the failure occurs.
+4. Based on the debug output, pick the fix:
+   - If cipher suite mismatch: add `CONFIG_MBEDTLS_TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256: "y"`
+     or disable conflicting suites.
+   - If TLS version mismatch: try enabling TLS 1.3 with `CONFIG_MBEDTLS_SSL_PROTO_TLS1_3: "y"`.
+   - If cert verification error: investigate mbedtls X.509 path validation for ECDSA chain.
+5. Once MQTT connects: verify temperature readings in DynamoDB (`temp1_telemetry` table).
+6. Check physical wiring for Dallas DS18B20 on GPIO6 once MQTT is resolved.
+7. After debugging is complete: remove `skip_cert_cn_check: true` and the mbedtls debug
+   sdkconfig options from `temp1.yaml` before treating the firmware as production-ready.
