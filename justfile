@@ -15,6 +15,7 @@ destroy:
 compile:
 	docker run --rm \
 		-v "{{justfile_directory()}}/esphome:/config" \
+		-v "$HOME/.platformio:/root/.platformio" \
 		ghcr.io/esphome/esphome \
 		--verbose compile temp1.yaml
 
@@ -26,5 +27,6 @@ device := "temp1-kitchen.local"
 upload:
 	docker run --rm \
 		-v "{{justfile_directory()}}/esphome:/config" \
+		-v "$HOME/.platformio:/root/.platformio" \
 		ghcr.io/esphome/esphome \
 		upload temp1.yaml --device {{device}}
