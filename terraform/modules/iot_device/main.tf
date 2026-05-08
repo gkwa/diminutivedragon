@@ -49,7 +49,21 @@ resource "aws_iot_policy" "this" {
   })
 }
 
+resource "tls_private_key" "this" {
+  algorithm   = "ECDSA"
+  ecdsa_curve = "P256"
+}
+
+resource "tls_cert_request" "this" {
+  private_key_pem = tls_private_key.this.private_key_pem
+
+  subject {
+    common_name = var.device_id
+  }
+}
+
 resource "aws_iot_certificate" "this" {
+  csr    = tls_cert_request.this.cert_request_pem
   active = true
 }
 
@@ -69,6 +83,6 @@ output "certificate_pem" {
 }
 
 output "private_key" {
-  value     = aws_iot_certificate.this.private_key
+  value     = tls_private_key.this.private_key_pem
   sensitive = true
 }
