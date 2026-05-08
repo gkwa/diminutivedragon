@@ -7,6 +7,9 @@ esp32:
   variant: esp32c3
   framework:
     type: esp-idf
+    sdkconfig_options:
+      CONFIG_LWIP_MAX_SOCKETS: "20"
+      CONFIG_ESP_TASK_WDT_TIMEOUT_S: "30"
 
 # You must provide your wifi credentials in a secrets.yaml file in this directory
 # or replace these placeholders.
@@ -21,6 +24,7 @@ mqtt:
   certificate_authority: !secret aws_ca_cert
   client_certificate: !secret aws_device_cert
   client_certificate_key: !secret aws_device_key
+  discovery: false
   on_message:
     - topic: dt/temp-1/temp1_kitchen/command
       then:
