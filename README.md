@@ -181,6 +181,8 @@ Physical wiring likely needs to be checked.
 
 ## Next Steps
 
+See [[RESEARCH]] for Google search links on each open question below.
+
 1. Run `just compile` — firmware already has mbedtls debug logging enabled in `temp1.yaml`.
 2. Run `just upload device=192.168.1.113`.
 3. Run `just logs device=192.168.1.113` and look for the TLS handshake detail lines.
