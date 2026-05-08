@@ -30,6 +30,7 @@ terraform/          AWS infrastructure (IoT thing, certificate, policy, DynamoDB
 esphome/
   temp1.yaml              Full firmware: MQTT/TLS + Dallas sensor + ESPHome API
   temp1-minimal.yaml      Bootstrap firmware: WiFi + ESPHome API only, no MQTT
+  temp1-mqtt-only.yaml    Debug firmware: MQTT/TLS only, no Dallas sensor
   secrets.yaml            WiFi credentials, AWS endpoint, and inline cert content (not committed)
 ```
 
@@ -42,10 +43,13 @@ just deploy
 ```
 
 This runs `terraform apply` and creates the IoT thing, certificate, policy, DynamoDB table, and topic rule.
+It also extracts the device cert and private key into `esphome/certs/`.
+
+Terraform provisions ECDSA (P-256) certificates for faster TLS handshakes on the ESP32-C3 RISC-V core.
 
 ### 2. Populate Secrets
 
-Create `esphome/secrets.yaml` with the following keys.
+After each `just deploy`, update `esphome/secrets.yaml` with the freshly extracted credentials.
 The certificate values must be the full PEM content as a YAML multiline string, not file paths.
 
 ```yaml
@@ -58,16 +62,21 @@ aws_ca_cert: |
   -----END CERTIFICATE-----
 aws_device_cert: |
   -----BEGIN CERTIFICATE-----
-  ...device cert from terraform output device_certs...
+  ...content of esphome/certs/device-cert.pem...
   -----END CERTIFICATE-----
 aws_device_key: |
-  -----BEGIN RSA PRIVATE KEY-----
-  ...private key from terraform output device_private_keys...
-  -----END RSA PRIVATE KEY-----
+  -----BEGIN EC PRIVATE KEY-----
+  ...content of esphome/certs/device-key.pem...
+  -----END EC PRIVATE KEY-----
 ```
 
 The IoT endpoint is visible in the AWS IoT Core console under Settings.
-Cert and key values come from `terraform output -json device_certs` and `terraform output -json device_private_keys`.
+The cert and key come from `esphome/certs/device-cert.pem` and `esphome/certs/device-key.pem`
+(written by `just deploy`).
+
+Important: if secrets.yaml still has old RSA credentials after switching to ECDSA, the TLS
+handshake will fail with error 0x8008 even though TCP connects successfully.
+Always refresh secrets.yaml after a fresh `just deploy`.
 
 ### 3. Compile Firmware
 
@@ -76,8 +85,7 @@ just compile
 ```
 
 Runs the ESPHome Docker image against `temp1.yaml`.
-Build cache lives inside the container and is discarded after each run.
-To speed up incremental builds, mount `~/.platformio` as a persistent volume (see Speeding Up Builds below).
+Build cache is persisted in `~/.platformio` for fast incremental builds.
 
 ### 4. Flash the Device
 
@@ -104,9 +112,16 @@ docker run --rm \
       echo RETRY; done"
 ```
 
-If the full firmware crashes on boot (see Known Issues), flash the minimal firmware first to get a stable OTA target, then flash the full firmware.
+If the full firmware crashes on boot, flash the minimal firmware first to get a stable OTA target,
+then flash the full firmware.
 
-### 5. Tear Down
+### 5. Monitor Logs
+
+```bash
+just logs device=192.168.1.113
+```
+
+### 6. Tear Down
 
 ```bash
 just destroy
@@ -116,33 +131,34 @@ Removes all AWS resources and deletes local certs.
 
 ## Speeding Up Builds
 
-By default each `docker run` discards the PlatformIO build cache, so every compile rebuilds everything from source (several minutes).
-To make incremental builds fast, persist the PlatformIO cache on the host:
-
-```bash
-docker run --rm \
-  -v "$(pwd)/esphome:/config" \
-  -v "$HOME/.platformio:/root/.platformio" \
-  ghcr.io/esphome/esphome compile temp1.yaml
-```
-
-The `~/.platformio` directory will grow to 2–4 GB as toolchains and platform packages accumulate.
+Build cache is persisted via `-v "$HOME/.platformio:/root/.platformio"` in the compile recipe.
+This avoids a multi-minute full rebuild on every compile.
+The `~/.platformio` directory will grow to 2-4 GB as toolchains accumulate.
 Delete it with `rm -rf ~/.platformio` to reclaim disk space; it re-downloads on next compile.
 
-## Known Issues / Next Steps
+## Current Status (2026-05-08)
 
-The device (Apollo TEMP-1, ESP32-C3) crash-loops when running the full MQTT+TLS firmware.
-The crash is deterministic and occurs immediately after WiFi connects.
-The suspected cause is that RSA-2048 TLS handshake takes longer than the ESP-IDF task watchdog timeout (default 5 seconds) on the ESP32-C3 RISC-V core at 160 MHz.
+The device is running stably (no crash-loops).
 
-What has been tried and confirmed working:
-- AWS infrastructure is deployed and the IoT policy is correctly scoped (including `iot:RetainPublish` for the ESPHome LWT message)
-- Certificate content is correctly embedded in firmware via `secrets.yaml` multiline strings
-- `CONFIG_LWIP_MAX_SOCKETS: "20"` is required; the default of 10 is exhausted by WiFi + mDNS + API before MQTT gets a socket
-- The minimal firmware (WiFi + ESPHome API only) runs stably on the device
+The WDT timeout was increased to 30s (`CONFIG_ESP_TASK_WDT_TIMEOUT_S: "30"`) which resolved the
+deterministic crash that occurred immediately after WiFi connected.
+Terraform was also switched to ECDSA (P-256) certificates, which are much faster to handshake
+on the ESP32-C3 RISC-V core (~1s vs ~10s for RSA-2048).
 
-Active investigation:
-- Testing `CONFIG_ESP_TASK_WDT_TIMEOUT_S: "30"` in `sdkconfig_options` to give TLS more time to complete
-- If WDT extension does not fix it, the next approach is to provision ECDSA certificates instead of RSA (much faster on RISC-V, reduces handshake time from ~10s to ~1s)
+Current blocker: MQTT TLS handshake fails with error `0x8008` (ESP_ERR_MBEDTLS_SSL_HANDSHAKE_FAILED).
+The TCP connection to AWS IoT Core succeeds but the TLS handshake is rejected immediately (EOF from server).
+The likely cause is stale RSA credentials in secrets.yaml: after the latest `just deploy` provisioned
+new ECDSA certs, the firmware was recompiled but secrets.yaml was not updated with the new cert/key.
+AWS rejects the old certificate because the IoT thing was destroyed and recreated.
 
-To provision ECDSA certs via Terraform, change `aws_iot_certificate` to use an externally generated EC key pair and pass the CSR, or use `tls_private_key` with `algorithm = "ECDSA"` and `ecdsa_curve = "P256"`.
+## Next Steps
+
+1. Update `esphome/secrets.yaml` with the new ECDSA cert and key from `esphome/certs/`
+2. Run `just compile` to bake the new credentials into the firmware
+3. Run `just upload device=192.168.1.113` to flash the device
+4. Run `just logs device=192.168.1.113` and confirm MQTT connects without error
+5. Verify temperature readings appear in DynamoDB (`temp1_telemetry` table)
+
+Also: the Dallas temperature sensor reports "Found no devices!" on GPIO6.
+The 1-wire pullup is enabled in firmware (`mode: input: true, pullup: true`).
+If the sensor still does not enumerate after the firmware update, check the physical wiring.
