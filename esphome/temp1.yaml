@@ -25,6 +25,7 @@ mqtt:
   client_certificate: !secret aws_device_cert
   client_certificate_key: !secret aws_device_key
   discovery: false
+  clean_session: true
   on_message:
     - topic: dt/temp-1/temp1_kitchen/command
       then:
@@ -47,7 +48,11 @@ sensor:
 
 one_wire:
   - platform: gpio
-    pin: GPIO6
+    pin:
+      number: GPIO6
+      mode:
+        input: true
+        pullup: true
     id: bus_a
 
 time:
