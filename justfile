@@ -30,3 +30,9 @@ upload:
 		-v "$HOME/.platformio:/root/.platformio" \
 		ghcr.io/esphome/esphome \
 		upload temp1.yaml --device {{device}}
+
+logs:
+	docker run --rm \
+		-v "{{justfile_directory()}}/esphome:/config" \
+		ghcr.io/esphome/esphome \
+		logs temp1.yaml --device {{device}}
