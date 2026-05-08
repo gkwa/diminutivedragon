@@ -183,17 +183,24 @@ Physical wiring likely needs to be checked.
 
 See [[RESEARCH]] for Google search links on each open question below.
 
-1. Run `just compile` — firmware already has mbedtls debug logging enabled in `temp1.yaml`.
-2. Run `just upload device=192.168.1.113`.
-3. Run `just logs device=192.168.1.113` and look for the TLS handshake detail lines.
+Before starting any debugging work in a new session: run WebSearch on the open questions
+in [[RESEARCH]] first. Training data has a knowledge cutoff — recent GitHub issues,
+ESP-IDF changelogs, and forum workarounds will not be in it. Always search before assuming
+the answer is already known.
+
+1. Use WebSearch on the open questions in [[RESEARCH]] — especially the "mosquitto works
+   but ESP32 fails with same certificate on AWS IoT" pattern.
+2. Run `just compile` — firmware already has mbedtls debug logging enabled in `temp1.yaml`.
+3. Run `just upload device=192.168.1.113`.
+4. Run `just logs device=192.168.1.113` and look for the TLS handshake detail lines.
    Specifically: which cipher suite mbedtls selects, what the server's Certificate Request
    contains, and at which `mbedtls_ssl_handshake` step the failure occurs.
-4. Based on the debug output, pick the fix:
+5. Based on the debug output and search results, pick the fix:
    - If cipher suite mismatch: add `CONFIG_MBEDTLS_TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256: "y"`
      or disable conflicting suites.
    - If TLS version mismatch: try enabling TLS 1.3 with `CONFIG_MBEDTLS_SSL_PROTO_TLS1_3: "y"`.
    - If cert verification error: investigate mbedtls X.509 path validation for ECDSA chain.
-5. Once MQTT connects: verify temperature readings in DynamoDB (`temp1_telemetry` table).
-6. Check physical wiring for Dallas DS18B20 on GPIO6 once MQTT is resolved.
-7. After debugging is complete: remove `skip_cert_cn_check: true` and the mbedtls debug
+6. Once MQTT connects: verify temperature readings in DynamoDB (`temp1_telemetry` table).
+7. Check physical wiring for Dallas DS18B20 on GPIO6 once MQTT is resolved.
+8. After debugging is complete: remove `skip_cert_cn_check: true` and the mbedtls debug
    sdkconfig options from `temp1.yaml` before treating the firmware as production-ready.

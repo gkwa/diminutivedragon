@@ -3,6 +3,12 @@
 Open questions for the current TLS debugging work.
 Each section maps to a next step in [[README]].
 
+Important: at the start of each session, use the WebSearch tool to search these questions
+before relying on training data alone.
+Training data has a knowledge cutoff and will miss recent GitHub issues, forum posts,
+and version-specific workarounds.
+The Google links below are starting points — run them via WebSearch, not just a browser.
+
 ---
 
 ## Reading the mbedtls debug output
