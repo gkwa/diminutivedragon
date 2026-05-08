@@ -32,6 +32,7 @@ resource "aws_iot_policy" "this" {
         Effect = "Allow"
         Resource = [
           "arn:aws:iot:*:*:topicfilter/dt/temp-1/${var.device_id}/command",
+          "arn:aws:iot:*:*:topicfilter/${var.device_id}/*",
           "arn:aws:iot:*:*:topicfilter/$aws/things/${var.device_id}/shadow/*"
         ]
       },
@@ -40,6 +41,7 @@ resource "aws_iot_policy" "this" {
         Effect = "Allow"
         Resource = [
           "arn:aws:iot:*:*:topic/dt/temp-1/${var.device_id}/command",
+          "arn:aws:iot:*:*:topic/${var.device_id}/*",
           "arn:aws:iot:*:*:topic/$aws/things/${var.device_id}/shadow/*"
         ]
       }
