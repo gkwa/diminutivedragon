@@ -12,6 +12,77 @@ which routes them into DynamoDB for storage.
 The device also runs the ESPHome native API so Home Assistant can read
 sensor values alongside AWS.
 
+## ESPHome Internal MQTT Discovery Topics
+
+This is the most non-obvious gotcha when connecting ESPHome to AWS IoT Core.
+
+ESPHome's MQTT component uses three topics for its own internal device discovery protocol
+(separate from Home Assistant MQTT autodiscovery).
+These topics are always active regardless of the `discovery: false` setting in the YAML,
+because they belong to ESPHome's own device management layer, not the HA integration layer.
+
+The topics are:
+
+| Topic | Direction | Purpose |
+|---|---|---|
+| `esphome/ping/{device_id}` | Subscribe | Responds to ESPHome CLI ping requests |
+| `esphome/discover` | Subscribe | Responds to network-wide ESPHome discovery broadcasts |
+| `esphome/discover/{device_id}` | Publish | Announces the device in response to discovery |
+
+AWS IoT Core closes the TCP connection immediately (with no warning other than EOF) when a
+PUBLISH to an unauthorized topic is received.
+The error code `0x8008` (`ESP_ERR_MBEDTLS_SSL_HANDSHAKE_FAILED`) is misleading — the TLS
+handshake is not the problem.
+The connection looks like: CONNACK(0) → ~100ms → EOF.
+The "100ms" is how long it takes AWS to process the CONNECT packet, send CONNACK, and then
+receive and reject ESPHome's first PUBLISH to `esphome/discover/{device_id}`.
+
+### How to diagnose this yourself
+
+Enable AWS IoT Core CloudWatch logging:
+
+1. Add `logs:PutLogEvents` / `logs:CreateLogGroup` / `logs:CreateLogStream` permissions to the
+   role used in `aws iot set-v2-logging-options`.
+2. Create the `AWSIotLogsV2` log group in CloudWatch.
+3. Connect the device and check the log streams.
+
+The CloudWatch entry that reveals the cause looks like:
+
+```json
+{"eventType": "Publish-In", "status": "Failure", "topicName": "esphome/discover/temp1_kitchen"}
+{"eventType": "Disconnect",  "status": "Success",  "disconnectReason": "CLIENT_ERROR"}
+```
+
+### Policy fix
+
+Add these entries to every ESPHome device policy:
+
+```hcl
+# Publish statement: add esphome/discover/{device_id}
+"arn:aws:iot:*:*:topic/esphome/discover/${var.device_id}"
+
+# Subscribe statement: add esphome/ping/{device_id} and esphome/discover
+"arn:aws:iot:*:*:topicfilter/esphome/ping/${var.device_id}"
+"arn:aws:iot:*:*:topicfilter/esphome/discover"
+
+# Receive statement: add esphome/ping/{device_id} and esphome/discover
+"arn:aws:iot:*:*:topic/esphome/ping/${var.device_id}"
+"arn:aws:iot:*:*:topic/esphome/discover"
+```
+
+This is already done in `terraform/modules/iot_device/main.tf`.
+
+### MQTT log spam side-effect
+
+ESPHome also publishes every log message to `{device_id}/debug` with `retain: true` by default.
+This clutters the retained message store on AWS IoT Core.
+For production, disable MQTT logging by adding to the YAML:
+
+```yaml
+mqtt:
+  log_topic: ""
+```
+
 ## Architecture
 
 - Device authenticates to AWS IoT Core using mutual TLS (device certificate + private key + Amazon Root CA)
@@ -171,13 +242,40 @@ Physical wiring likely needs to be checked.
 
 ## Next Steps
 
-1. Confirm MQTT connection is stable after policy propagation (check `just logs device=192.168.1.113`).
-2. Once MQTT connects stably: verify temperature readings reach DynamoDB (`temp1_telemetry` table).
-   Run `just logs` and wait for a temperature publish, then check DynamoDB.
-3. Clean up firmware for production:
-   - Remove `skip_cert_cn_check: true` from `temp1.yaml`.
-   - Remove `CONFIG_MBEDTLS_DEBUG` and `CONFIG_MBEDTLS_DEBUG_LEVEL` from sdkconfig_options.
-   - Compile and upload the clean firmware.
-4. Check physical wiring for Dallas DS18B20 on GPIO6.
-5. Run `terraform apply` to reconcile live policy with Terraform state (the live policy was
-   patched directly via CLI; `terraform apply` will update the Terraform-managed version to match).
+Resume from step 1.
+Steps are ordered — do not skip ahead until the prior step is confirmed.
+
+1. **Confirm MQTT is stable.**
+   Run `just device=192.168.1.113 logs` and watch for repeated successful publishes to
+   `dt/temp-1/temp1_kitchen/telemetry` without disconnect.
+   If it still disconnects: check CloudWatch `AWSIotLogsV2` log group for the disconnect reason.
+   Policy v3 was pushed 2026-05-09 ~16:23; allow up to 8 minutes from first connect for full propagation.
+
+2. **Verify telemetry reaches DynamoDB.**
+   Once MQTT is stable, wait for at least one temperature publish, then query the table:
+   ```bash
+   aws dynamodb scan --table-name temp1_telemetry --limit 5
+   ```
+
+3. **Reconcile Terraform state.**
+   Policy v3 was applied live via CLI; Terraform state reflects the new policy definition but
+   `terraform apply` should be run to confirm no drift:
+   ```bash
+   just deploy
+   ```
+
+4. **Clean up firmware for production.**
+   In `esphome/temp1.yaml`:
+   - Remove `skip_cert_cn_check: true` from the `mqtt:` block.
+   - Remove `CONFIG_MBEDTLS_DEBUG: "y"` and `CONFIG_MBEDTLS_DEBUG_LEVEL: "4"` from `esphome.platformio.sdkconfig_options`.
+   - Add `log_topic: ""` under `mqtt:` to disable the retained debug log spam.
+   Then compile and upload:
+   ```bash
+   just compile
+   just device=192.168.1.113 upload
+   ```
+
+5. **Fix Dallas DS18B20 wiring on GPIO6.**
+   Firmware reports "Found no devices!" — likely a wiring issue, not a firmware issue.
+   Check 4.7 kΩ pullup resistor between data and VCC and verify connector pinout against
+   Apollo TEMP-1 schematic.
