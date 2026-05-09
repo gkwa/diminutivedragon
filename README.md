@@ -215,29 +215,27 @@ If you see a full rebuild when you expected incremental, check that neither dire
 
 ## Current Status (2026-05-09)
 
-The device is running stably at `192.168.1.113` (no crash-loops).
+Device is at `192.168.1.113`, in a reconnect loop.
+MQTT connects (TLS works, CONNACK received) but immediately disconnects with `CLIENT_ERROR`
+because Subscribe to `esphome/discover` is denied at runtime.
 
 Resolved issues:
 - WDT crash on WiFi connect: fixed by increasing `CONFIG_ESP_TASK_WDT_TIMEOUT_S` to `"30"`.
 - Slow TLS: fixed by switching Terraform to ECDSA P-256 certs (was RSA-2048).
-- Stale credentials: `esphome/secrets.yaml` now contains the current ECDSA cert and PKCS#8 key.
-  The cert fingerprint matches AWS cert ID `bad44167c49562987b452241d7cb6e55bfcb7d94a0f45bbcdd70531afbbb31cb`.
-- MQTT disconnect (root cause found 2026-05-09): the error `0x8008` was misleading — the TLS
-  handshake was succeeding all along.
-  The real cause: ESPHome's MQTT client immediately publishes to `esphome/discover/temp1_kitchen`
-  and subscribes to `esphome/ping/temp1_kitchen` and `esphome/discover` after CONNACK.
-  These are ESPHome's internal MQTT-based device discovery topics (unrelated to HA discovery).
-  They were not in the IoT policy, causing an authorization failure and immediate disconnect
-  (`CLIENT_ERROR` disconnect reason, visible in CloudWatch `AWSIotLogsV2` log group).
-  Fix: added `esphome/discover/{device_id}` (Publish), `esphome/ping/{device_id}` (Subscribe/Receive),
-  and `esphome/discover` (Subscribe/Receive) to the IoT policy in Terraform and applied live.
-  Policy propagation takes up to 8 minutes after `aws iot create-policy-version`.
+- ESPHome internal MQTT discovery topics identified and added to IoT policy (see section above).
+- `aws iot test-authorization` confirms the current cert IS authorized to subscribe to `esphome/discover`.
 
-Pending confirmation: AWS IoT policy v3 pushed 2026-05-09.
-Waiting for policy propagation to confirm device stays connected.
+Active blocker (as of 2026-05-09 17:00):
+Subscribe to `esphome/discover` is denied at runtime despite being explicitly allowed in the policy.
+The policy (v4) contains both `topicfilter/esphome/discover` and `topicfilter/esphome/#` in the
+Subscribe statement. `aws iot test-authorization` returns ALLOW. CloudWatch returns Failure.
+Certificate rotation (new cert `bb5fc36d...`) did not help — new cert fails identically from
+the first connection. This rules out a per-cert cache. The policy document cache on AWS IoT
+Core edge nodes is the suspected cause, but certificate rotation should have bypassed it.
+
+Current cert in `esphome/secrets.yaml`: `bb5fc36d308cce7d5149a2aa09eb128ef3a3f92af781d88826c19bd5b642fa7e`
 
 Dallas temperature sensor: still reports "Found no devices!" on GPIO6.
-The 1-wire pullup is enabled in firmware.
 Physical wiring likely needs to be checked.
 
 ## Next Steps
@@ -245,23 +243,31 @@ Physical wiring likely needs to be checked.
 Resume from step 1.
 Steps are ordered — do not skip ahead until the prior step is confirmed.
 
-1. **Confirm MQTT is stable.**
-   Run `just device=192.168.1.113 logs` and watch for repeated successful publishes to
-   `dt/temp-1/temp1_kitchen/telemetry` without disconnect.
-   If it still disconnects: check CloudWatch `AWSIotLogsV2` log group for the disconnect reason.
-   Policy v3 was pushed 2026-05-09 ~16:23; allow up to 8 minutes from first connect for full propagation.
+1. **Diagnose the `esphome/discover` subscribe denial with mosquitto.**
+   This is the critical diagnostic: if `mosquitto_sub` with the same cert can subscribe to
+   `esphome/discover`, the issue is ESPHome-specific (packet format, QoS, protocol flags).
+   If mosquitto also fails, the policy is not being evaluated correctly and AWS Support is needed.
+   ```bash
+   mosquitto_sub \
+     -h a2vukk6xfoz3is-ats.iot.us-west-2.amazonaws.com -p 8883 \
+     --cafile esphome/certs/AmazonRootCA1.pem \
+     --cert esphome/certs/device-cert.pem \
+     --key esphome/certs/device-key-pkcs8.pem \
+     -t 'esphome/discover' -d
+   ```
+   Expected: connects and stays connected.
+   If it disconnects immediately: confirm the failure topic in CloudWatch, then contact AWS Support
+   with the `test-authorization` output showing ALLOW vs CloudWatch showing Failure.
 
-2. **Verify telemetry reaches DynamoDB.**
-   Once MQTT is stable, wait for at least one temperature publish, then query the table:
+2. **If mosquitto succeeds (ESPHome-specific issue):**
+   ESPHome is sending something in its SUBSCRIBE packet that AWS IoT Core rejects.
+   Possible causes: QoS level, clean session interaction, or MQTT protocol version mismatch.
+   Try adding `keepalive: 60` and `clean_session: false` to the `mqtt:` block in `temp1.yaml`,
+   compile, and re-flash.
+
+3. **Once MQTT is stable — verify telemetry reaches DynamoDB.**
    ```bash
    aws dynamodb scan --table-name temp1_telemetry --limit 5
-   ```
-
-3. **Reconcile Terraform state.**
-   Policy v3 was applied live via CLI; Terraform state reflects the new policy definition but
-   `terraform apply` should be run to confirm no drift:
-   ```bash
-   just deploy
    ```
 
 4. **Clean up firmware for production.**

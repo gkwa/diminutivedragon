@@ -5,6 +5,28 @@ For line-level detail, see `git log`.
 
 ---
 
+## 2026-05-09 (continued, part 2)
+
+Certificate rotation did NOT fix the subscribe failure.
+
+New cert `bb5fc36d...` fails `esphome/discover` Subscribe identically from its very first
+connection attempt. This rules out per-cert cache entirely.
+
+Key finding: `aws iot test-authorization` returns ALLOW for `esphome/discover` Subscribe
+using the current cert and policy. CloudWatch returns Failure. These two results contradict
+each other — the policy is provably correct at the control plane but is being denied at runtime.
+
+Hypothesis: the AWS IoT Core edge nodes in us-west-2 are evaluating an outdated policy document
+that predates our changes. This is not a per-cert cache but a per-policy-document cache.
+Neither cert rotation nor policy version bumps have cleared it after 1+ hour of waiting.
+
+Next diagnostic: use mosquitto_sub with the same cert to test whether the Subscribe
+actually works with a standard MQTT client. If mosquitto succeeds and ESPHome fails, the
+issue is in how ESPHome sends the SUBSCRIBE packet (QoS, flags, or MQTT version). If
+mosquitto also fails, contact AWS Support with test-authorization results as evidence.
+
+---
+
 ## 2026-05-09 (continued)
 
 Certificate rotation to bypass stale edge node cache:
