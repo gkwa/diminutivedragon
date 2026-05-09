@@ -5,6 +5,28 @@ For line-level detail, see `git log`.
 
 ---
 
+## 2026-05-09 (continued)
+
+Certificate rotation to bypass stale edge node cache:
+
+Policy v3 and v4 were both correct (confirmed via `aws iot test-authorization`), but
+AWS IoT Core edge nodes cached a deny for `esphome/discover` Subscribe per-certificate-ID.
+The cache persisted 30+ minutes despite correct policies.
+
+Fix: rotated the ECDSA certificate via `terraform taint module.devices["temp1_kitchen"].tls_private_key.this`
+followed by `terraform apply`. New cert ID: `bb5fc36d308cce7d5149a2aa09eb128ef3a3f92af781d88826c19bd5b642fa7e`.
+New cert has no cached policy decisions on any edge node.
+
+Also fixed: `tls_private_key.private_key_pem` outputs SEC1 format for ECDSA, not PKCS#8.
+ESPHome requires PKCS#8. Updated Terraform output to use `private_key_pem_pkcs8`.
+Converted key manually for this rotation using `openssl pkcs8 -topk8 -nocrypt`.
+
+secrets.yaml updated with new cert and PKCS#8 key.
+Firmware recompile in progress with new credentials.
+OTA upload pending.
+
+---
+
 ## 2026-05-09
 
 Status: root cause found and fix applied.
