@@ -36,7 +36,8 @@ resource "aws_iot_policy" "this" {
           "arn:aws:iot:*:*:topicfilter/${var.device_id}/*",
           "arn:aws:iot:*:*:topicfilter/$aws/things/${var.device_id}/shadow/*",
           "arn:aws:iot:*:*:topicfilter/esphome/ping/${var.device_id}",
-          "arn:aws:iot:*:*:topicfilter/esphome/discover"
+          "arn:aws:iot:*:*:topicfilter/esphome/discover",
+          "arn:aws:iot:*:*:topicfilter/esphome/#"
         ]
       },
       {
@@ -47,7 +48,8 @@ resource "aws_iot_policy" "this" {
           "arn:aws:iot:*:*:topic/${var.device_id}/*",
           "arn:aws:iot:*:*:topic/$aws/things/${var.device_id}/shadow/*",
           "arn:aws:iot:*:*:topic/esphome/ping/${var.device_id}",
-          "arn:aws:iot:*:*:topic/esphome/discover"
+          "arn:aws:iot:*:*:topic/esphome/discover",
+          "arn:aws:iot:*:*:topic/esphome/#"
         ]
       }
     ]
