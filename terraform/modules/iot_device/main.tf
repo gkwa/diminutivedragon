@@ -24,7 +24,8 @@ resource "aws_iot_policy" "this" {
         Resource = [
           "arn:aws:iot:*:*:topic/dt/temp-1/${var.device_id}/telemetry",
           "arn:aws:iot:*:*:topic/${var.device_id}/*",
-          "arn:aws:iot:*:*:topic/$aws/things/${var.device_id}/shadow/*"
+          "arn:aws:iot:*:*:topic/$aws/things/${var.device_id}/shadow/*",
+          "arn:aws:iot:*:*:topic/esphome/discover/${var.device_id}"
         ]
       },
       {
@@ -33,7 +34,9 @@ resource "aws_iot_policy" "this" {
         Resource = [
           "arn:aws:iot:*:*:topicfilter/dt/temp-1/${var.device_id}/command",
           "arn:aws:iot:*:*:topicfilter/${var.device_id}/*",
-          "arn:aws:iot:*:*:topicfilter/$aws/things/${var.device_id}/shadow/*"
+          "arn:aws:iot:*:*:topicfilter/$aws/things/${var.device_id}/shadow/*",
+          "arn:aws:iot:*:*:topicfilter/esphome/ping/${var.device_id}",
+          "arn:aws:iot:*:*:topicfilter/esphome/discover"
         ]
       },
       {
@@ -42,7 +45,9 @@ resource "aws_iot_policy" "this" {
         Resource = [
           "arn:aws:iot:*:*:topic/dt/temp-1/${var.device_id}/command",
           "arn:aws:iot:*:*:topic/${var.device_id}/*",
-          "arn:aws:iot:*:*:topic/$aws/things/${var.device_id}/shadow/*"
+          "arn:aws:iot:*:*:topic/$aws/things/${var.device_id}/shadow/*",
+          "arn:aws:iot:*:*:topic/esphome/ping/${var.device_id}",
+          "arn:aws:iot:*:*:topic/esphome/discover"
         ]
       }
     ]

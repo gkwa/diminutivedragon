@@ -5,6 +5,39 @@ For line-level detail, see `git log`.
 
 ---
 
+## 2026-05-09
+
+Status: root cause found and fix applied.
+
+The MQTT disconnect was never a TLS problem.
+The error code `0x8008` and "TLS handshake failed" label were misleading — the TLS handshake
+was succeeding all along (CONNACK(0) received, `tls stack error: 0x0`).
+
+Root cause: ESPHome's MQTT client publishes to `esphome/discover/{device_id}` and subscribes
+to `esphome/ping/{device_id}` and `esphome/discover` immediately after CONNACK.
+These are ESPHome's internal MQTT-based device discovery topics (separate from HA discovery,
+not controlled by `discovery: false`).
+None of these topics were in the AWS IoT Core policy.
+AWS IoT closes the connection with `CLIENT_ERROR` when a PUBLISH is denied.
+
+How it was diagnosed:
+- Enabled CloudWatch logging for IoT Core (added logs:PutLogEvents permission to the IoT role,
+  created `AWSIotLogsV2` log group).
+- CloudWatch showed the exact sequence: Connect→Success, Publish-In→Failure (esphome/discover/*),
+  Subscribe→Failure (esphome/ping/*), Disconnect→CLIENT_ERROR.
+
+Fix applied:
+- Added to Terraform IoT policy (modules/iot_device/main.tf):
+  - Publish: `esphome/discover/{device_id}`
+  - Subscribe: `esphome/ping/{device_id}`, `esphome/discover`
+  - Receive: `esphome/ping/{device_id}`, `esphome/discover`
+- Pushed live via `aws iot create-policy-version` (policy v3).
+- Policy propagation in progress (up to 8 minutes).
+
+Remaining open items: confirm MQTT stable, clean up debug firmware, fix DS18B20 wiring.
+
+---
+
 ## 2026-05-08
 
 Status: research / debugging — no functional progress.

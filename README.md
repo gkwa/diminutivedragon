@@ -142,7 +142,7 @@ Two directories are volume-mounted into Docker to persist state between builds:
 Both mounts are already wired up in the `compile` and `upload` justfile recipes.
 If you see a full rebuild when you expected incremental, check that neither directory was deleted.
 
-## Current Status (2026-05-08)
+## Current Status (2026-05-09)
 
 The device is running stably at `192.168.1.113` (no crash-loops).
 
@@ -151,29 +151,19 @@ Resolved issues:
 - Slow TLS: fixed by switching Terraform to ECDSA P-256 certs (was RSA-2048).
 - Stale credentials: `esphome/secrets.yaml` now contains the current ECDSA cert and PKCS#8 key.
   The cert fingerprint matches AWS cert ID `bad44167c49562987b452241d7cb6e55bfcb7d94a0f45bbcdd70531afbbb31cb`.
+- MQTT disconnect (root cause found 2026-05-09): the error `0x8008` was misleading — the TLS
+  handshake was succeeding all along.
+  The real cause: ESPHome's MQTT client immediately publishes to `esphome/discover/temp1_kitchen`
+  and subscribes to `esphome/ping/temp1_kitchen` and `esphome/discover` after CONNACK.
+  These are ESPHome's internal MQTT-based device discovery topics (unrelated to HA discovery).
+  They were not in the IoT policy, causing an authorization failure and immediate disconnect
+  (`CLIENT_ERROR` disconnect reason, visible in CloudWatch `AWSIotLogsV2` log group).
+  Fix: added `esphome/discover/{device_id}` (Publish), `esphome/ping/{device_id}` (Subscribe/Receive),
+  and `esphome/discover` (Subscribe/Receive) to the IoT policy in Terraform and applied live.
+  Policy propagation takes up to 8 minutes after `aws iot create-policy-version`.
 
-Current blocker: MQTT TLS handshake still fails with error `0x8008`
-(`ESP_ERR_MBEDTLS_SSL_HANDSHAKE_FAILED`).
-
-The failure pattern is: TCP connects, MQTT CONNACK(0) received, then immediate EOF from AWS.
-This means AWS accepts the connection at the protocol level but then closes it — likely a TLS
-session-layer issue after the application-level CONNECT/CONNACK exchange.
-
-Confirmed working from outside the device:
-`mosquitto_pub` using the identical cert (`esphome/certs/device-cert.pem`) and the same
-client ID (`temp1_kitchen`) connects successfully and publishes to the same topic.
-This proves AWS configuration (cert, policy, thing, topic rule) is 100% correct.
-The problem is isolated to the ESP32's mbedtls 3.x TLS 1.2 implementation.
-
-Things already tried that did not fix it:
-- Switched from RSA-2048 cert to ECDSA P-256 cert.
-- Converted private key from SEC1 format to PKCS#8 format.
-- Added `skip_cert_cn_check: true` to firmware MQTT config (still in place for debugging).
-
-What is in `esphome/temp1.yaml` right now (pending compile + upload):
-- `CONFIG_MBEDTLS_DEBUG: "y"` and `CONFIG_MBEDTLS_DEBUG_LEVEL: "4"` added to sdkconfig_options.
-  This will emit verbose TLS handshake detail in device logs.
-  These debug flags have NOT been compiled/uploaded to the device yet — this is the immediate next step.
+Pending confirmation: AWS IoT policy v3 pushed 2026-05-09.
+Waiting for policy propagation to confirm device stays connected.
 
 Dallas temperature sensor: still reports "Found no devices!" on GPIO6.
 The 1-wire pullup is enabled in firmware.
@@ -181,26 +171,13 @@ Physical wiring likely needs to be checked.
 
 ## Next Steps
 
-See [[RESEARCH]] for Google search links on each open question below.
-
-Before starting any debugging work in a new session: run WebSearch on the open questions
-in [[RESEARCH]] first. Training data has a knowledge cutoff — recent GitHub issues,
-ESP-IDF changelogs, and forum workarounds will not be in it. Always search before assuming
-the answer is already known.
-
-1. Use WebSearch on the open questions in [[RESEARCH]] — especially the "mosquitto works
-   but ESP32 fails with same certificate on AWS IoT" pattern.
-2. Run `just compile` — firmware already has mbedtls debug logging enabled in `temp1.yaml`.
-3. Run `just upload device=192.168.1.113`.
-4. Run `just logs device=192.168.1.113` and look for the TLS handshake detail lines.
-   Specifically: which cipher suite mbedtls selects, what the server's Certificate Request
-   contains, and at which `mbedtls_ssl_handshake` step the failure occurs.
-5. Based on the debug output and search results, pick the fix:
-   - If cipher suite mismatch: add `CONFIG_MBEDTLS_TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256: "y"`
-     or disable conflicting suites.
-   - If TLS version mismatch: try enabling TLS 1.3 with `CONFIG_MBEDTLS_SSL_PROTO_TLS1_3: "y"`.
-   - If cert verification error: investigate mbedtls X.509 path validation for ECDSA chain.
-6. Once MQTT connects: verify temperature readings in DynamoDB (`temp1_telemetry` table).
-7. Check physical wiring for Dallas DS18B20 on GPIO6 once MQTT is resolved.
-8. After debugging is complete: remove `skip_cert_cn_check: true` and the mbedtls debug
-   sdkconfig options from `temp1.yaml` before treating the firmware as production-ready.
+1. Confirm MQTT connection is stable after policy propagation (check `just logs device=192.168.1.113`).
+2. Once MQTT connects stably: verify temperature readings reach DynamoDB (`temp1_telemetry` table).
+   Run `just logs` and wait for a temperature publish, then check DynamoDB.
+3. Clean up firmware for production:
+   - Remove `skip_cert_cn_check: true` from `temp1.yaml`.
+   - Remove `CONFIG_MBEDTLS_DEBUG` and `CONFIG_MBEDTLS_DEBUG_LEVEL` from sdkconfig_options.
+   - Compile and upload the clean firmware.
+4. Check physical wiring for Dallas DS18B20 on GPIO6.
+5. Run `terraform apply` to reconcile live policy with Terraform state (the live policy was
+   patched directly via CLI; `terraform apply` will update the Terraform-managed version to match).
