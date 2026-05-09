@@ -5,6 +5,29 @@ For line-level detail, see `git log`.
 
 ---
 
+## 2026-05-09 (DS18B20 fix)
+
+Root cause found for "Found no devices!" on the Dallas DS18B20 probe.
+
+The Apollo TEMP-1 powers the 3.5mm probe jack through a GPIO5 output switch ("Accessory Power").
+Our firmware was missing this switch entirely, so the DS18B20 had no supply voltage and could
+never enumerate on the 1-wire bus.
+
+There is also a GPIO7 output ("sensor selector") that routes the 3.5mm jack to either DS18B20
+mode (HIGH) or NTC thermistor mode (LOW).
+Both were absent.
+
+Fix: added both switches to `esphome/temp1.yaml` matching the official Apollo TEMP-1 ESPHome
+config from `github://ApolloAutomation/TEMP-1/Integrations/ESPHome/Core.yaml`.
+
+Also removed the explicit `mode: input: true, pullup: true` from the GPIO6 one-wire pin — the
+official config omits those options, and the internal pullup on an output-driven bus pin is
+irrelevant here.
+
+Next: compile and OTA-flash to verify the sensor enumerates.
+
+---
+
 ## 2026-05-09 (continued, part 2)
 
 Certificate rotation did NOT fix the subscribe failure.

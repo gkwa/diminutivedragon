@@ -49,13 +49,25 @@ sensor:
               snprintf(buf, sizeof(buf), "{\"device_id\":\"temp1_kitchen\", \"timestamp\": %lld, \"temperature\": %.2f}", id(sntp_time).now().timestamp, x);
               return std::string(buf);
 
+switch:
+  # Powers the 3.5mm probe jack — must be on for DS18B20 to enumerate
+  - platform: gpio
+    pin: GPIO5
+    id: accessory_power
+    restore_mode: ALWAYS_ON
+    setup_priority: 1100
+    internal: true
+  # HIGH = DS18B20 mode, LOW = NTC mode
+  - platform: gpio
+    pin: GPIO7
+    id: sensor_selector
+    restore_mode: RESTORE_DEFAULT_ON
+    setup_priority: 1100
+    internal: true
+
 one_wire:
   - platform: gpio
-    pin:
-      number: GPIO6
-      mode:
-        input: true
-        pullup: true
+    pin: GPIO6
     id: bus_a
 
 time:

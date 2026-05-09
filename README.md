@@ -235,8 +235,10 @@ Core edge nodes is the suspected cause, but certificate rotation should have byp
 
 Current cert in `esphome/secrets.yaml`: `bb5fc36d308cce7d5149a2aa09eb128ef3a3f92af781d88826c19bd5b642fa7e`
 
-Dallas temperature sensor: still reports "Found no devices!" on GPIO6.
-Physical wiring likely needs to be checked.
+Dallas temperature sensor: root cause found — GPIO5 (Accessory Power) and GPIO7 (sensor
+selector) switches were missing from the firmware.
+The probe jack has no supply voltage without GPIO5 HIGH, so the DS18B20 can never enumerate.
+Both switches have been added to `temp1.yaml`; pending compile and OTA flash to verify.
 
 ## Next Steps
 
@@ -281,7 +283,12 @@ Steps are ordered — do not skip ahead until the prior step is confirmed.
    just device=192.168.1.113 upload
    ```
 
-5. **Fix Dallas DS18B20 wiring on GPIO6.**
-   Firmware reports "Found no devices!" — likely a wiring issue, not a firmware issue.
-   Check 4.7 kΩ pullup resistor between data and VCC and verify connector pinout against
-   Apollo TEMP-1 schematic.
+5. **Verify DS18B20 enumerates after firmware fix.**
+   GPIO5 (Accessory Power) and GPIO7 (sensor selector) were missing from `temp1.yaml`.
+   Both are now added.
+   Compile and OTA-flash, then watch logs for the sensor address instead of "Found no devices!".
+   ```bash
+   just compile
+   just upload device=192.168.1.113
+   just logs device=192.168.1.113
+   ```
