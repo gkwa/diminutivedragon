@@ -100,6 +100,28 @@ aws dynamodb query \
   --no-scan-index-forward --output json \
 | python3 -c "$FMT"
 
+# ── DynamoDB record counts ─────────────────────────────────────────────
+# Approximate total (no scan; AWS updates this every ~6 h — may lag)
+aws dynamodb describe-table --table-name temp1_telemetry --query 'Table.ItemCount'
+
+# Exact count for one probe (keyed query, not a scan)
+aws dynamodb query \
+  --table-name temp1_telemetry \
+  --select COUNT \
+  --key-condition-expression "device_id = :d" \
+  --expression-attribute-values '{":d": {"S": "temp1_kitchen_probe0"}}' \
+  --query 'Count'
+
+# Exact total across all four probes (sum of four queries, still no scan)
+for probe in 0 1 2 3; do
+  aws dynamodb query \
+    --table-name temp1_telemetry \
+    --select COUNT \
+    --key-condition-expression "device_id = :d" \
+    --expression-attribute-values "{\":d\":{\"S\":\"temp1_kitchen_probe${probe}\"}}" \
+    --query 'Count'
+done | python3 -c "import sys; print(sum(int(l) for l in sys.stdin))"
+
 # ── CloudWatch: IoT connection events ──────────────────────────────────
 
 # Last 10 minutes of events for this device (summarised)
