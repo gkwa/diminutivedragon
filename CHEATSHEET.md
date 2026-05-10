@@ -123,13 +123,17 @@ for line in sys.stdin:
 "
 
 # ── MQTT diagnostics (run from project root) ───────────────────────────
+# Set AWS_IOT_ENDPOINT before running these commands:
+#   export AWS_IOT_ENDPOINT=$(aws iot describe-endpoint --endpoint-type iot:Data-ATS --query endpointAddress --output text)
+# Format: <prefix>-ats.iot.<region>.amazonaws.com
+# Example: a1b2c3d4e5xyz9-ats.iot.us-west-2.amazonaws.com
 
 # Subscribe to a topic — verify policy allows it (QoS 0)
 docker run --rm \
   -v "$(pwd)/esphome/certs:/certs" \
   eclipse-mosquitto \
   mosquitto_sub \
-    -h a2vukk6xfoz3is-ats.iot.us-west-2.amazonaws.com -p 8883 \
+    -h "$AWS_IOT_ENDPOINT" -p 8883 \
     --cafile /certs/AmazonRootCA1.pem \
     --cert /certs/device-cert.pem \
     --key /certs/device-key-pkcs8.pem \
@@ -142,7 +146,7 @@ docker run --rm \
   -v "$(pwd)/esphome/certs:/certs" \
   eclipse-mosquitto \
   mosquitto_pub \
-    -h a2vukk6xfoz3is-ats.iot.us-west-2.amazonaws.com -p 8883 \
+    -h "$AWS_IOT_ENDPOINT" -p 8883 \
     --cafile /certs/AmazonRootCA1.pem \
     --cert /certs/device-cert.pem \
     --key /certs/device-key-pkcs8.pem \
