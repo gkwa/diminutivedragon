@@ -22,14 +22,25 @@ See CHANGELOG 2026-05-09 and README "ESPHome Internal MQTT Discovery Topics" sec
 
 ---
 
-## Verifying DynamoDB receives telemetry
+## RESOLVED: MQTT CLIENT_ERROR disconnect (2026-05-10)
 
-Once MQTT connection is confirmed stable, verify the IoT topic rule is routing messages
-to the DynamoDB table `temp1_telemetry`.
+Root cause: ESPHome's `discover_ip` feature subscribes to `esphome/discover` and
+`esphome/ping/{device_id}` with QoS 2, and publishes to `esphome/discover/{device_id}`
+with QoS 2. AWS IoT Core does not support QoS 2.
 
-- [AWS IoT Core topic rule DynamoDB integration test](https://www.google.com/search?q=aws+iot+core+topic+rule+DynamoDB+verify+data+received+cli)
-- [aws dynamodb scan query from CLI](https://www.google.com/search?q=aws+dynamodb+scan+table+cli+recent+items)
-- [AWS IoT rule error action logging](https://www.google.com/search?q=aws+iot+rule+error+action+DynamoDB+failed+cloudwatch+log)
+Fix: `discover_ip: false` in the `mqtt:` block.
+The policy itself was always correct — `mosquitto_sub` at QoS 0 and 1 both succeeded.
+The misleading `test-authorization ALLOW` vs CloudWatch Failure contradiction was because
+`test-authorization` does not simulate QoS-level evaluation.
+
+---
+
+## RESOLVED: Verifying DynamoDB receives telemetry (2026-05-10)
+
+Confirmed via CloudWatch at 00:09:40 UTC 2026-05-10:
+- Publish to `dt/temp-1/temp1_kitchen/telemetry`: Success
+- RuleMatch and RuleExecution: Success
+- DynamoDB write: Success
 
 ---
 

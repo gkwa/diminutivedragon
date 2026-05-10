@@ -28,6 +28,7 @@ mqtt:
   client_certificate_key: !secret aws_device_key
   skip_cert_cn_check: true
   discovery: false
+  discover_ip: false
   clean_session: true
   on_message:
     - topic: dt/temp-1/temp1_kitchen/command

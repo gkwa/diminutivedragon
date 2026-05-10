@@ -213,66 +213,43 @@ Two directories are volume-mounted into Docker to persist state between builds:
 Both mounts are already wired up in the `compile` and `upload` justfile recipes.
 If you see a full rebuild when you expected incremental, check that neither directory was deleted.
 
-## Current Status (2026-05-09)
+## Current Status (2026-05-10)
 
-Device is at `192.168.1.113`, in a reconnect loop.
-MQTT connects (TLS works, CONNACK received) but immediately disconnects with `CLIENT_ERROR`
-because Subscribe to `esphome/discover` is denied at runtime.
+Device is at `192.168.1.113`, connected and stable.
+Telemetry is publishing to DynamoDB every 60 seconds.
 
-Resolved issues:
-- WDT crash on WiFi connect: fixed by increasing `CONFIG_ESP_TASK_WDT_TIMEOUT_S` to `"30"`.
-- Slow TLS: fixed by switching Terraform to ECDSA P-256 certs (was RSA-2048).
-- ESPHome internal MQTT discovery topics identified and added to IoT policy (see section above).
-- `aws iot test-authorization` confirms the current cert IS authorized to subscribe to `esphome/discover`.
+All blockers resolved:
 
-Active blocker (as of 2026-05-09 17:00):
-Subscribe to `esphome/discover` is denied at runtime despite being explicitly allowed in the policy.
-The policy (v4) contains both `topicfilter/esphome/discover` and `topicfilter/esphome/#` in the
-Subscribe statement. `aws iot test-authorization` returns ALLOW. CloudWatch returns Failure.
-Certificate rotation (new cert `bb5fc36d...`) did not help — new cert fails identically from
-the first connection. This rules out a per-cert cache. The policy document cache on AWS IoT
-Core edge nodes is the suspected cause, but certificate rotation should have bypassed it.
+- WDT crash on WiFi connect: fixed by `CONFIG_ESP_TASK_WDT_TIMEOUT_S: "30"`.
+- Slow TLS: fixed by switching to ECDSA P-256 certs.
+- ESPHome QoS-2 discovery disconnect: fixed by `discover_ip: false` (see below).
+- Dallas DS18B20 "Found no devices!": fixed by adding GPIO5/GPIO7 switches.
 
-Current cert in `esphome/secrets.yaml`: `bb5fc36d308cce7d5149a2aa09eb128ef3a3f92af781d88826c19bd5b642fa7e`
+Current cert: `bb5fc36d308cce7d5149a2aa09eb128ef3a3f92af781d88826c19bd5b642fa7e`
 
-Dallas temperature sensor: root cause found — GPIO5 (Accessory Power) and GPIO7 (sensor
-selector) switches were missing from the firmware.
-The probe jack has no supply voltage without GPIO5 HIGH, so the DS18B20 can never enumerate.
-Both switches have been added to `temp1.yaml`; pending compile and OTA flash to verify.
+### ESPHome QoS-2 / AWS IoT Core incompatibility
+
+ESPHome's internal IP discovery protocol (`discover_ip`) subscribes to `esphome/discover`
+and `esphome/ping/{device_id}` with **QoS 2**, and publishes to `esphome/discover/{device_id}`
+with **QoS 2**.
+
+AWS IoT Core does not support QoS 2.
+It rejects QoS 2 subscriptions with SUBACK 0x80 and disconnects the client on a QoS 2 publish.
+This was the root cause of the CLIENT_ERROR reconnect loop that persisted despite the policy
+being provably correct (`test-authorization` returned ALLOW; `mosquitto_sub` succeeded at QoS 0 and 1).
+
+The `discover_ip` feature only serves the ESPHome CLI on the local network.
+It has no value when the MQTT broker is AWS IoT Core.
+Fix: `discover_ip: false` in the `mqtt:` block.
+
+### What to do for any future ESPHome + AWS IoT Core project
+
+Always set `discover_ip: false` in the `mqtt:` block.
+ESPHome's QoS-2 discovery is incompatible with AWS IoT Core.
 
 ## Next Steps
 
-Resume from step 1.
-Steps are ordered — do not skip ahead until the prior step is confirmed.
-
-1. **Diagnose the `esphome/discover` subscribe denial with mosquitto.**
-   This is the critical diagnostic: if `mosquitto_sub` with the same cert can subscribe to
-   `esphome/discover`, the issue is ESPHome-specific (packet format, QoS, protocol flags).
-   If mosquitto also fails, the policy is not being evaluated correctly and AWS Support is needed.
-   ```bash
-   mosquitto_sub \
-     -h a2vukk6xfoz3is-ats.iot.us-west-2.amazonaws.com -p 8883 \
-     --cafile esphome/certs/AmazonRootCA1.pem \
-     --cert esphome/certs/device-cert.pem \
-     --key esphome/certs/device-key-pkcs8.pem \
-     -t 'esphome/discover' -d
-   ```
-   Expected: connects and stays connected.
-   If it disconnects immediately: confirm the failure topic in CloudWatch, then contact AWS Support
-   with the `test-authorization` output showing ALLOW vs CloudWatch showing Failure.
-
-2. **If mosquitto succeeds (ESPHome-specific issue):**
-   ESPHome is sending something in its SUBSCRIBE packet that AWS IoT Core rejects.
-   Possible causes: QoS level, clean session interaction, or MQTT protocol version mismatch.
-   Try adding `keepalive: 60` and `clean_session: false` to the `mqtt:` block in `temp1.yaml`,
-   compile, and re-flash.
-
-3. **Once MQTT is stable — verify telemetry reaches DynamoDB.**
-   ```bash
-   aws dynamodb scan --table-name temp1_telemetry --limit 5
-   ```
-
-4. **Clean up firmware for production.**
+1. **Clean up firmware for production.**
    In `esphome/temp1.yaml`:
    - Remove `skip_cert_cn_check: true` from the `mqtt:` block.
    - Remove `CONFIG_MBEDTLS_DEBUG: "y"` and `CONFIG_MBEDTLS_DEBUG_LEVEL: "4"` from `esphome.platformio.sdkconfig_options`.
@@ -280,15 +257,12 @@ Steps are ordered — do not skip ahead until the prior step is confirmed.
    Then compile and upload:
    ```bash
    just compile
-   just device=192.168.1.113 upload
+   just --set device 192.168.1.113 upload
    ```
 
-5. **Verify DS18B20 enumerates after firmware fix.**
-   GPIO5 (Accessory Power) and GPIO7 (sensor selector) were missing from `temp1.yaml`.
-   Both are now added.
-   Compile and OTA-flash, then watch logs for the sensor address instead of "Found no devices!".
-   ```bash
-   just compile
-   just upload device=192.168.1.113
-   just logs device=192.168.1.113
-   ```
+2. ~~**Verify telemetry reaches DynamoDB.**~~ Confirmed 2026-05-10.
+   `RuleExecution: Success` observed in CloudWatch at 00:09:40 UTC.
+
+3. ~~**Fix Dallas DS18B20 wiring on GPIO6.**~~ Resolved 2026-05-09.
+   Root cause was missing GPIO5/GPIO7 switches in firmware.
+   Four DS18B20 sensors enumerate on every boot.

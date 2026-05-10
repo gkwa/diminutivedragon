@@ -5,6 +5,36 @@ For line-level detail, see `git log`.
 
 ---
 
+## 2026-05-10
+
+Root cause of the MQTT CLIENT_ERROR disconnect found and fixed.
+
+ESPHome subscribes to `esphome/discover` and `esphome/ping/{device_id}` with QoS 2,
+and publishes to `esphome/discover/{device_id}` with QoS 2.
+AWS IoT Core does not support QoS 2 — it rejects QoS 2 subscriptions with SUBACK 0x80
+and disconnects the client on a QoS 2 publish.
+
+This was confirmed by:
+1. `mosquitto_sub` with the same cert → SUBACK: 0 (QoS 0), SUBACK: 1 (QoS 1) both succeed.
+2. `mosquitto_pub` to `esphome/discover/temp1_kitchen` → succeeds with QoS 0.
+3. Reading ESPHome `mqtt_client.cpp`: the `subscribe()` and `publish_json()` calls for the
+   internal discovery protocol all pass `2` as the QoS argument.
+4. ESPHome's `discover_ip` feature guards all three of these operations.
+
+Fix: added `discover_ip: false` to the `mqtt:` block in `temp1.yaml`.
+This disables ESPHome's device IP discovery protocol, which has no function when connecting
+to AWS IoT Core (it only matters for the ESPHome CLI / dashboard tools on the local network).
+
+After OTA flash, the device connected and stayed connected.
+First telemetry read at 00:09:40 UTC:
+- MQTT Publish to `dt/temp-1/temp1_kitchen/telemetry`: Success
+- IoT Topic Rule match and execution: Success
+- DynamoDB write: Success
+
+The end-to-end pipeline is confirmed working.
+
+---
+
 ## 2026-05-09 (DS18B20 fix)
 
 Root cause found for "Found no devices!" on the Dallas DS18B20 probe.
@@ -24,7 +54,9 @@ Also removed the explicit `mode: input: true, pullup: true` from the GPIO6 one-w
 official config omits those options, and the internal pullup on an output-driven bus pin is
 irrelevant here.
 
-Next: compile and OTA-flash to verify the sensor enumerates.
+Confirmed: after compile and OTA flash, the device immediately enumerated four DS18B20 sensors
+on the one-wire bus (addresses 0x62…, 0x63…, 0xf8…, 0x91…).
+The "Found no devices!" error is fully resolved.
 
 ---
 
