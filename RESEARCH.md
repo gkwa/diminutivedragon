@@ -44,14 +44,6 @@ Confirmed via CloudWatch at 00:09:40 UTC 2026-05-10:
 
 ---
 
-## Idea: batch metrics parquet aggregation
-
-Sketch of how to collect 24h of DynamoDB temperature readings and write them to parquet for run-length encoding compression.
-
-[diminutivedragon batch metrics parquet aggregation](obsidian://open?vault=Obsidian%20Vault&file=diminutivedragon%20batch%20metrics%20parquet%20aggregation)
-
----
-
 ## Dallas DS18B20 sensor not found on GPIO6
 
 Separate from the MQTT issue.
