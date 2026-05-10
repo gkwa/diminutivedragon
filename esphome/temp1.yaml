@@ -39,15 +39,54 @@ sensor:
   - platform: dallas_temp
     one_wire_id: bus_a
     index: 0
-    name: "Temperature Probe"
-    update_interval: 60s
+    name: "Temperature Probe 0"
+    update_interval: 30s
     on_value:
       then:
         - mqtt.publish:
             topic: dt/temp-1/temp1_kitchen/telemetry
             payload: !lambda |-
               char buf[128];
-              snprintf(buf, sizeof(buf), "{\"device_id\":\"temp1_kitchen\", \"timestamp\": %lld, \"temperature\": %.2f}", id(sntp_time).now().timestamp, x);
+              snprintf(buf, sizeof(buf), "{\"device_id\":\"temp1_kitchen_probe0\", \"timestamp\": %lld, \"temperature\": %.2f}", id(sntp_time).now().timestamp, x);
+              return std::string(buf);
+  - platform: dallas_temp
+    one_wire_id: bus_a
+    index: 1
+    name: "Temperature Probe 1"
+    update_interval: 30s
+    on_value:
+      then:
+        - mqtt.publish:
+            topic: dt/temp-1/temp1_kitchen/telemetry
+            payload: !lambda |-
+              char buf[128];
+              snprintf(buf, sizeof(buf), "{\"device_id\":\"temp1_kitchen_probe1\", \"timestamp\": %lld, \"temperature\": %.2f}", id(sntp_time).now().timestamp, x);
+              return std::string(buf);
+  - platform: dallas_temp
+    one_wire_id: bus_a
+    index: 2
+    name: "Temperature Probe 2"
+    update_interval: 30s
+    on_value:
+      then:
+        - mqtt.publish:
+            topic: dt/temp-1/temp1_kitchen/telemetry
+            payload: !lambda |-
+              char buf[128];
+              snprintf(buf, sizeof(buf), "{\"device_id\":\"temp1_kitchen_probe2\", \"timestamp\": %lld, \"temperature\": %.2f}", id(sntp_time).now().timestamp, x);
+              return std::string(buf);
+  - platform: dallas_temp
+    one_wire_id: bus_a
+    index: 3
+    name: "Temperature Probe 3"
+    update_interval: 30s
+    on_value:
+      then:
+        - mqtt.publish:
+            topic: dt/temp-1/temp1_kitchen/telemetry
+            payload: !lambda |-
+              char buf[128];
+              snprintf(buf, sizeof(buf), "{\"device_id\":\"temp1_kitchen_probe3\", \"timestamp\": %lld, \"temperature\": %.2f}", id(sntp_time).now().timestamp, x);
               return std::string(buf);
 
 switch:
