@@ -7,6 +7,25 @@ For line-level detail, see `git log`.
 
 ## 2026-05-12
 
+Switched DS18B20 probe binding from index-based to ROM address-based in `esphome/temp1.yaml`.
+
+Each probe is now identified by its factory-burned 64-bit ROM address rather than its enumeration index.
+This means probes can be connected in any splitter jack and in any order — the correct calibration offset
+will always be applied regardless of how many probes are connected or which jacks they occupy.
+
+ROM address to probe mapping:
+
+| Name | ROM address          |
+|------|----------------------|
+| p0   | 0x62000010ba8bb028   |
+| p1   | 0x63000010bc054e28   |
+| p2   | 0xf8000010bb4cfe28   |
+| p3   | 0x91000010ba0b4d28   |
+
+The `device_id` values written to DynamoDB are unchanged (`temp1_kitchen_probe0` through `temp1_kitchen_probe3`).
+
+---
+
 Calibrated probe 0 (DS18B20 index 0) using an ice bath.
 
 Ice bath readings were stable at 0.875°C across multiple 30-second cycles after full reboot
