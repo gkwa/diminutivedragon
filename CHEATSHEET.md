@@ -177,6 +177,35 @@ docker run --rm \
     -m '{"device_id":"temp1_kitchen","timestamp":1000000000,"temperature":22.5}' \
     -d
 
+# ── Probe indexing and calibration ────────────────────────────────────
+
+# Why must the same probes be connected at every boot?
+#
+# ESPHome enumerates all DS18B20 sensors on the 1-Wire bus at boot and
+# sorts them by their factory-burned ROM address (lowest first). It then
+# assigns index 0, 1, 2, 3 in that sorted order. The calibration offsets
+# in temp1.yaml are keyed to these indices, not to ROM addresses.
+#
+# If a probe that was present during calibration is missing at the next
+# boot, the remaining probes shift to fill the gap — a probe previously
+# at index 2 may become index 1, and the wrong offset is applied.
+#
+# This applies to any subset, not just "all four". If you permanently
+# remove a probe, you must recalibrate the remaining ones.
+#
+# The splitter jack position does not matter — only which physical probes
+# are connected matters, because the ROM address is burned into the probe
+# itself, not the jack.
+#
+# Rule: always boot the device with exactly the same set of probes that
+# were connected during calibration.
+
+# Current calibration offsets (ice bath method, 2026-05-12):
+#   probe0: -0.875
+#   probe1: -0.75
+#   probe2: -0.5625
+#   probe3: -0.625
+
 # ── Infrastructure ─────────────────────────────────────────────────────
 
 # Deploy / update all AWS resources
