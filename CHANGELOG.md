@@ -5,6 +5,12 @@ For line-level detail, see `git log`.
 
 ---
 
+## Upcoming
+
+- Recalibrate all four probes after inserting into thermalwells (ice bath method, same process as 2026-05-12)
+
+---
+
 ## 2026-05-12
 
 Switched DS18B20 probe binding from index-based to ROM address-based in `esphome/temp1.yaml`.
