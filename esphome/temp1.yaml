@@ -38,8 +38,8 @@ mqtt:
 sensor:
   - platform: dallas_temp
     one_wire_id: bus_a
-    index: 0
-    name: "Temperature Probe 0"
+    address: 0x62000010ba8bb028
+    name: "p0"
     update_interval: 30s
     filters:
       - offset: -0.875
@@ -53,8 +53,8 @@ sensor:
               return std::string(buf);
   - platform: dallas_temp
     one_wire_id: bus_a
-    index: 1
-    name: "Temperature Probe 1"
+    address: 0x63000010bc054e28
+    name: "p1"
     update_interval: 30s
     filters:
       - offset: -0.75
@@ -68,8 +68,8 @@ sensor:
               return std::string(buf);
   - platform: dallas_temp
     one_wire_id: bus_a
-    index: 2
-    name: "Temperature Probe 2"
+    address: 0xf8000010bb4cfe28
+    name: "p2"
     update_interval: 30s
     filters:
       - offset: -0.5625
@@ -83,8 +83,8 @@ sensor:
               return std::string(buf);
   - platform: dallas_temp
     one_wire_id: bus_a
-    index: 3
-    name: "Temperature Probe 3"
+    address: 0x91000010ba0b4d28
+    name: "p3"
     update_interval: 30s
     filters:
       - offset: -0.625
