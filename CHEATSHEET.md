@@ -63,36 +63,36 @@ print(json.dumps(data, indent=2))
 '
 
 # Single probe, last 10 minutes
-TEN_MIN_AGO=$(( $(date +%s) - 600 ))
+CUTOFF=$(( $(date +%s) - 600 ))
 aws dynamodb query \
   --table-name temp1_telemetry \
   --key-condition-expression "device_id = :dev AND #ts > :cut" \
   --expression-attribute-names '{"#ts": "timestamp"}' \
-  --expression-attribute-values "{\":dev\":{\"S\":\"temp1_kitchen_probe0\"},\":cut\":{\"N\":\"$TEN_MIN_AGO\"}}" \
+  --expression-attribute-values "{\":dev\":{\"S\":\"temp1_kitchen_probe0\"},\":cut\":{\"N\":\"$CUTOFF\"}}" \
   --no-scan-index-forward --output json \
 | python3 -c "$FMT"
 
 # All four probes, last 10 minutes — each to its own file
-TEN_MIN_AGO=$(( $(date +%s) - 600 ))
+CUTOFF=$(( $(date +%s) - 600 ))
 for probe in 0 1 2 3; do
   aws dynamodb query \
     --table-name temp1_telemetry \
     --key-condition-expression "device_id = :dev AND #ts > :cut" \
     --expression-attribute-names '{"#ts": "timestamp"}' \
-    --expression-attribute-values "{\":dev\":{\"S\":\"temp1_kitchen_probe${probe}\"},\":cut\":{\"N\":\"$TEN_MIN_AGO\"}}" \
+    --expression-attribute-values "{\":dev\":{\"S\":\"temp1_kitchen_probe${probe}\"},\":cut\":{\"N\":\"$CUTOFF\"}}" \
     --no-scan-index-forward --output json \
   | python3 -c "$FMT" > probe${probe}.json
 done
 cat probe0.json probe1.json probe2.json probe3.json | jq -s 'add | sort_by(.iso_time)'
 
 # All four probes, last hour, merged and sorted by time
-ONE_HOUR_AGO=$(( $(date +%s) - 3600 ))
+CUTOFF=$(( $(date +%s) - 3600 ))
 for probe in 0 1 2 3; do
   aws dynamodb query \
     --table-name temp1_telemetry \
     --key-condition-expression "device_id = :dev AND #ts > :cut" \
     --expression-attribute-names '{"#ts": "timestamp"}' \
-    --expression-attribute-values "{\":dev\":{\"S\":\"temp1_kitchen_probe${probe}\"},\":cut\":{\"N\":\"$ONE_HOUR_AGO\"}}" \
+    --expression-attribute-values "{\":dev\":{\"S\":\"temp1_kitchen_probe${probe}\"},\":cut\":{\"N\":\"$CUTOFF\"}}" \
     --no-scan-index-forward --output json \
   | python3 -c "$FMT"
 done | jq -s 'add | sort_by(.iso_time)'
@@ -100,12 +100,12 @@ done | jq -s 'add | sort_by(.iso_time)'
 # Smoke test — most recent rows from probe0 (last 2 minutes)
 # Use a keyed query, not a scan. scan --limit returns arbitrary rows,
 # not the most recent, so it cannot confirm the device is alive.
-TWO_MIN_AGO=$(( $(date +%s) - 120 ))
+CUTOFF=$(( $(date +%s) - 120 ))
 aws dynamodb query \
   --table-name temp1_telemetry \
   --key-condition-expression "device_id = :dev AND #ts > :cut" \
   --expression-attribute-names '{"#ts": "timestamp"}' \
-  --expression-attribute-values "{\":dev\":{\"S\":\"temp1_kitchen_probe0\"},\":cut\":{\"N\":\"$TWO_MIN_AGO\"}}" \
+  --expression-attribute-values "{\":dev\":{\"S\":\"temp1_kitchen_probe0\"},\":cut\":{\"N\":\"$CUTOFF\"}}" \
   --no-scan-index-forward --output json \
 | python3 -c "$FMT"
 
@@ -145,11 +145,11 @@ done | python3 -c "import sys; print(sum(int(l) for l in sys.stdin))"
 # ── CloudWatch: IoT connection events ──────────────────────────────────
 
 # Last 10 minutes of events for this device (summarised)
-START=$(( ($(date +%s) - 600) * 1000 ))
+CUTOFF_MS=$(( ($(date +%s) - 600) * 1000 ))
 aws logs filter-log-events \
   --log-group-name AWSIotLogsV2 \
   --filter-pattern "temp1_kitchen" \
-  --start-time $START \
+  --start-time $CUTOFF_MS \
   --query 'events[].message' \
   --output text \
 | tr '\t' '\n' \
