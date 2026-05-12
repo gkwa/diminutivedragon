@@ -82,6 +82,8 @@ sensor:
     index: 3
     name: "Temperature Probe 3"
     update_interval: 30s
+    filters:
+      - offset: -0.625
     on_value:
       then:
         - mqtt.publish:
