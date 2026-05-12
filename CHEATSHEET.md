@@ -53,6 +53,15 @@ for item in data.get("Items", []):
 print(json.dumps(result, indent=2))
 '
 
+# Celsius-to-Fahrenheit converter — pipe FMT output through this
+C2F='
+import sys, json
+data = json.load(sys.stdin)
+for item in data:
+    item["temperature_f"] = round(item["temperature_c"] * 9/5 + 32, 2)
+print(json.dumps(data, indent=2))
+'
+
 # Single probe, last 10 minutes
 TEN_MIN_AGO=$(( $(date +%s) - 600 ))
 aws dynamodb query \
@@ -108,7 +117,8 @@ aws dynamodb query \
   --no-scan-index-forward \
   --limit 100 \
   --output json \
-| python3 -c "$FMT"
+| python3 -c "$FMT" \
+| python3 -c "$C2F"
 
 # ── DynamoDB record counts ─────────────────────────────────────────────
 # Approximate total (no scan; AWS updates this every ~6 h — may lag)
