@@ -5,6 +5,31 @@ For line-level detail, see `git log`.
 
 ---
 
+## 2026-05-12
+
+Calibrated probe 0 (DS18B20 index 0) using an ice bath.
+
+Ice bath readings were stable at 0.875°C across multiple 30-second cycles after full reboot
+with all four probes connected.
+
+Applied an offset filter of -0.875 to probe 0 in `esphome/temp1.yaml`:
+
+```yaml
+filters:
+  - offset: -0.875
+```
+
+Compiled and OTA-flashed the firmware.
+
+Verified post-flash: probe 0 outputs 0.0°C (filtered) while raw reading remains 0.875°C.
+Probes 1, 2, and 3 are uncalibrated and reading room temperature (~18–21°C).
+
+Key finding: the DS18B20 1-Wire bus enumerates only at boot time.
+All probes must be physically connected before the device powers on, or they will not be
+discovered until the next reboot.
+
+---
+
 ## 2026-05-10
 
 Root cause of the MQTT CLIENT_ERROR disconnect found and fixed.
