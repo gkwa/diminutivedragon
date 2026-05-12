@@ -100,6 +100,16 @@ aws dynamodb query \
   --no-scan-index-forward --output json \
 | python3 -c "$FMT"
 
+# Most recent 100 rows for one probe — no time cutoff (works even if data is hours/days old)
+aws dynamodb query \
+  --table-name temp1_telemetry \
+  --key-condition-expression "device_id = :dev" \
+  --expression-attribute-values '{":dev":{"S":"temp1_kitchen_probe0"}}' \
+  --no-scan-index-forward \
+  --limit 100 \
+  --output json \
+| python3 -c "$FMT"
+
 # ── DynamoDB record counts ─────────────────────────────────────────────
 # Approximate total (no scan; AWS updates this every ~6 h — may lag)
 aws dynamodb describe-table --table-name temp1_telemetry --query 'Table.ItemCount'
