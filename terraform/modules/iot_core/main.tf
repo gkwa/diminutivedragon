@@ -1,3 +1,14 @@
+variable "alert_email" {
+  type        = string
+  description = "Email address to notify when telemetry goes stale"
+}
+
+variable "staleness_threshold_minutes" {
+  type        = number
+  default     = 15
+  description = "Minutes of silence before the alarm fires"
+}
+
 resource "aws_dynamodb_table" "telemetry" {
   name         = "temp1_telemetry"
   billing_mode = "PAY_PER_REQUEST"
@@ -69,6 +80,35 @@ resource "aws_iot_topic_rule" "telemetry_to_dynamodb" {
     }
     role_arn = aws_iam_role.iot_to_dynamodb.arn
   }
+}
+
+resource "aws_sns_topic" "alerts" {
+  name = "temp1_alerts"
+}
+
+resource "aws_sns_topic_subscription" "email" {
+  topic_arn = aws_sns_topic.alerts.arn
+  protocol  = "email"
+  endpoint  = var.alert_email
+}
+
+resource "aws_cloudwatch_metric_alarm" "staleness" {
+  alarm_name          = "temp1_telemetry_staleness"
+  alarm_description   = "No telemetry writes for ${var.staleness_threshold_minutes} minutes"
+  namespace           = "AWS/DynamoDB"
+  metric_name         = "ConsumedWriteCapacityUnits"
+  dimensions = {
+    TableName = aws_dynamodb_table.telemetry.name
+  }
+  period              = var.staleness_threshold_minutes * 60
+  statistic           = "Sum"
+  threshold           = 1
+  comparison_operator = "LessThanThreshold"
+  treat_missing_data  = "breaching"
+  evaluation_periods  = 1
+  datapoints_to_alarm = 1
+  alarm_actions       = [aws_sns_topic.alerts.arn]
+  ok_actions          = [aws_sns_topic.alerts.arn]
 }
 
 output "dynamodb_table_name" {
