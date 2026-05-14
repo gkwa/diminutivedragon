@@ -11,6 +11,28 @@ For line-level detail, see `git log`.
 
 ---
 
+## 2026-05-13
+
+Added a staleness watchdog to alert when no telemetry has reached DynamoDB for 15 minutes.
+
+The watchdog uses the free built-in DynamoDB CloudWatch metric `ConsumedWriteCapacityUnits`.
+A CloudWatch alarm evaluates once per 15-minute window and treats missing data as breaching.
+When the threshold is crossed, SNS sends one email to the configured address.
+A recovery email is sent when data resumes.
+
+The alert email is stored in SSM Parameter Store at `/temp1/alert_email` as a free Standard String parameter.
+It is read by Terraform at plan time and never appears in the repository.
+To create or update it: `aws ssm put-parameter --name /temp1/alert_email --value "you@example.com" --type String --overwrite`.
+
+The staleness threshold is configurable via `staleness_threshold_minutes` in `terraform.tfvars` (default: 15).
+
+Cost: $0.10/month for the CloudWatch alarm.
+Everything else (DynamoDB metric, SNS, email delivery) is free at this scale.
+
+The watchdog was verified end-to-end by toggling WiFi on the device and confirming OK and ALARM emails arrive within the expected window.
+
+---
+
 ## 2026-05-12
 
 Switched DS18B20 probe binding from index-based to ROM address-based in `esphome/temp1.yaml`.
