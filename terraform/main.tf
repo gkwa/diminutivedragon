@@ -15,11 +15,6 @@ provider "aws" {
   region = "us-west-2"
 }
 
-variable "alert_email" {
-  type        = string
-  description = "Email address to notify when telemetry goes stale"
-}
-
 variable "staleness_threshold_minutes" {
   type        = number
   default     = 15
@@ -28,7 +23,6 @@ variable "staleness_threshold_minutes" {
 
 module "iot_core" {
   source                      = "./modules/iot_core"
-  alert_email                 = var.alert_email
   staleness_threshold_minutes = var.staleness_threshold_minutes
 }
 

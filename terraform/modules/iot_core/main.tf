@@ -1,8 +1,3 @@
-variable "alert_email" {
-  type        = string
-  description = "Email address to notify when telemetry goes stale"
-}
-
 variable "staleness_threshold_minutes" {
   type        = number
   default     = 15
@@ -82,6 +77,10 @@ resource "aws_iot_topic_rule" "telemetry_to_dynamodb" {
   }
 }
 
+data "aws_ssm_parameter" "alert_email" {
+  name = "/temp1/alert_email"
+}
+
 resource "aws_sns_topic" "alerts" {
   name = "temp1_alerts"
 }
@@ -89,7 +88,7 @@ resource "aws_sns_topic" "alerts" {
 resource "aws_sns_topic_subscription" "email" {
   topic_arn = aws_sns_topic.alerts.arn
   protocol  = "email"
-  endpoint  = var.alert_email
+  endpoint  = data.aws_ssm_parameter.alert_email.value
 }
 
 resource "aws_cloudwatch_metric_alarm" "staleness" {
