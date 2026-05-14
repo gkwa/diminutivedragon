@@ -107,6 +107,18 @@ esphome/
 
 ## Workflow
 
+### 0. Create SSM Parameters
+
+Terraform reads the alert email address from SSM Parameter Store rather than a variable file.
+Create it once before the first `terraform apply`:
+
+```bash
+aws ssm put-parameter --name /temp1/alert_email --value "you@example.com" --type String
+```
+
+This is a free Standard String parameter.
+To update the address later, add `--overwrite` to the same command.
+
 ### 1. Provision Infrastructure
 
 ```bash
