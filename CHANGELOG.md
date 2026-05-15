@@ -62,9 +62,17 @@ Combined worst-case:
 - probe2: ±0.4°C / ±0.7°F  →  expect 44.3°F – 45.7°F
 - probe1: ±0.6°C / ±1.1°F  →  expect 43.9°F – 46.1°F
 
-The bottleneck is the reference thermometer's 1°F step resolution.
-For sourdough cold retard, ±1°F is fit for purpose — a 1°F error at 45°F shifts
-a 12-hour overnight retard by roughly 45–60 minutes, within normal dough variation.
+The dominant error source is the reference thermometer's 1°F display resolution — it
+toggled between 33°F and 34°F but could not reveal whether the bath was 33.2°F or 33.8°F.
+The DS18B20 probes are more precise than the reference after calibration.
+
+For sourdough cold retard this tolerance is acceptable.
+Fermentation rate is temperature-dependent: a retard 1°F warmer than the probe shows
+means the dough is fermenting slightly faster than expected.
+Over a 12-hour overnight retard at 45°F, a 1°F error accumulates to roughly 45–60 minutes
+of extra fermentation — equivalent to pulling the dough about an hour earlier than planned.
+In practice bakers check the dough rather than relying on a fixed timer, so this margin
+falls within normal judgment.
 
 ---
 
