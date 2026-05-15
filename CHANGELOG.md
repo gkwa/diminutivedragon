@@ -49,6 +49,23 @@ Note: calibrating in-thermalwell is correct since that is the operational condit
 Thermalwell thermal resistance causes probe readings to lag and plateau slightly above
 the bath temperature; the offset accounts for this.
 
+Tolerance analysis at 45°F (7.2°C) — cold retard range for sourdough:
+
+| Error source                                          | probe2   | probe1   |
+|-------------------------------------------------------|----------|----------|
+| Reference thermometer quantization (±0.5°F = ±0.28°C) | ±0.28°C | ±0.28°C |
+| Calibration rounding (+0.75 vs true ~0.83°C)          | ±0.08°C | ±0.08°C |
+| Probe1 not fully settled at calibration read          | —        | ~0.15°C |
+| DS18B20 repeatability (post-calibration noise)        | ±0.06°C | ±0.06°C |
+
+Combined worst-case:
+- probe2: ±0.4°C / ±0.7°F  →  expect 44.3°F – 45.7°F
+- probe1: ±0.6°C / ±1.1°F  →  expect 43.9°F – 46.1°F
+
+The bottleneck is the reference thermometer's 1°F step resolution.
+For sourdough cold retard, ±1°F is fit for purpose — a 1°F error at 45°F shifts
+a 12-hour overnight retard by roughly 45–60 minutes, within normal dough variation.
+
 ---
 
 ## 2026-05-13
