@@ -29,15 +29,21 @@ Initial offsets after ice bath stabilization:
 - probe2: -1.0625 (was -0.5625)
 
 Post-flash verification showed probe1 = 0.00°C, probe2 = -0.06°C — slightly low.
-A reference thermometer inserted into the same thermalwells read 33–34°F (0.56–1.11°C),
-confirming the ice bath was ~0.83°C above 0°C due to insufficient ice-to-water ratio.
 
-Corrected offsets by +0.75°C to align with reference:
-- probe1: -1.1875 (final)
-- probe2: -0.3125 (final)
+Reference thermometer correction steps:
+
+1. Removed DS18B20 probes from thermalwells (leaving thermalwells in the ice bath).
+2. Inserted a calibrated reference thermometer into each thermalwell in turn.
+3. Reference read 33–34°F (0.56–1.11°C), midpoint ~0.83°C.
+4. This confirmed the ice bath was ~0.83°C above 0°C — insufficient ice-to-water ratio
+   prevented the bath from reaching a true 0°C slurry.
+5. Chose +0.75°C correction (nearest DS18B20-friendly step to 0.83°C).
+6. Added +0.75 to each offset: probe1 -1.9375 → -1.1875, probe2 -1.0625 → -0.3125.
+7. Compiled and OTA-flashed the updated firmware.
+8. Re-inserted DS18B20 probes into thermalwells and verified readings.
 
 Post-correction verification: probe1 = 0.81°C, probe2 = 1.19°C — consistent with
-reference thermometer range.
+reference thermometer range (33–34°F).
 
 Note: calibrating in-thermalwell is correct since that is the operational condition.
 Thermalwell thermal resistance causes probe readings to lag and plateau slightly above
