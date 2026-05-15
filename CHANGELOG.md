@@ -7,7 +7,34 @@ For line-level detail, see `git log`.
 
 ## Upcoming
 
-- Recalibrate all four probes after inserting into thermalwells (ice bath method, same process as 2026-05-12)
+- Recalibrate probe0 and probe3 (thermalwell ice bath, same process as 2026-05-15)
+
+---
+
+## 2026-05-15
+
+Recalibrated probe1 and probe2 using ice bath with thermalwells.
+
+Probes were inserted into thermalwells submerged in an ice-water slurry.
+Readings were taken from DynamoDB at 30s intervals and calibration was applied
+once readings stabilized (probe2) or slowed to one DS18B20 step per 60s (probe1,
+accepted as close enough).
+
+Stable ice bath readings (filtered, with old offsets still active):
+- probe1: 1.19°C (raw 1.9375°C)
+- probe2: 0.50°C (raw 1.0625°C)
+
+New offsets applied:
+- probe1: -1.9375 (was -0.75)
+- probe2: -1.0625 (was -0.5625)
+
+Post-flash verification with probes still in thermalwells:
+- probe1: 0.00°C
+- probe2: -0.06°C (-0.0625°C, one DS18B20 step below zero)
+
+Note: calibrating in-thermalwell is correct since that is the operational condition.
+Thermalwell thermal resistance causes probe readings to lag and plateau slightly above
+the bath temperature; the offset accounts for this.
 
 ---
 

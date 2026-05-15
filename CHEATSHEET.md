@@ -219,11 +219,11 @@ docker run --rm \
 # in this device's firmware. Moving a probe to another TEMP-1 device
 # will not carry the calibration — that device has its own probe list.
 
-# Current calibration offsets (ice bath method, 2026-05-12):
-#   probe0: -0.875
-#   probe1: -0.75
-#   probe2: -0.5625
-#   probe3: -0.625
+# Current calibration offsets (ice bath / thermalwell method):
+#   probe0: -0.875   (2026-05-12)
+#   probe1: -1.9375  (2026-05-15, thermalwell)
+#   probe2: -1.0625  (2026-05-15, thermalwell)
+#   probe3: -0.625   (2026-05-12)
 
 # ── Infrastructure ─────────────────────────────────────────────────────
 
