@@ -67,9 +67,10 @@ def handler(event: dict, context: object) -> dict:
 
     params = event.get("queryStringParameters") or {}
     hours = float(params.get("hours", "96"))
+    nocache = params.get("nocache", "0") not in ("0", "")
 
     cached = _cache.get(hours)
-    if cached and time.time() - cached["ts"] < CACHE_TTL:
+    if not nocache and cached and time.time() - cached["ts"] < CACHE_TTL:
         return cached["response"]
 
     cutoff = int(time.time() - hours * 3600)
