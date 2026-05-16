@@ -64,6 +64,14 @@ resource "aws_lambda_function" "grafana_proxy" {
   }
 }
 
+resource "aws_lambda_permission" "public_url" {
+  statement_id           = "FunctionURLAllowPublicAccess"
+  action                 = "lambda:InvokeFunctionUrl"
+  function_name          = aws_lambda_function.grafana_proxy.function_name
+  principal              = "*"
+  function_url_auth_type = "NONE"
+}
+
 resource "aws_lambda_function_url" "grafana_proxy" {
   function_name      = aws_lambda_function.grafana_proxy.function_name
   authorization_type = "NONE"
