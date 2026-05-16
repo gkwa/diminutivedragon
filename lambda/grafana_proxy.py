@@ -61,7 +61,7 @@ def handler(event: dict, context: object) -> dict:
             }
 
     params = event.get("queryStringParameters") or {}
-    hours = float(params.get("hours", "3"))
+    hours = float(params.get("hours", "96"))
     cutoff = int(time.time() - hours * 3600)
 
     dynamodb = boto3.resource("dynamodb")
