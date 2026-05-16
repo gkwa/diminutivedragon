@@ -10,7 +10,7 @@ variable "table_arn" {
 
 data "archive_file" "lambda_zip" {
   type        = "zip"
-  source_file = "${path.module}/../../lambda/grafana_proxy.py"
+  source_file = "${path.module}/../../../lambda/grafana_proxy.py"
   output_path = "${path.module}/grafana_proxy.zip"
 }
 
@@ -70,7 +70,7 @@ resource "aws_lambda_function_url" "grafana_proxy" {
 
   cors {
     allow_origins = ["*"]
-    allow_methods = ["GET", "OPTIONS"]
+    allow_methods = ["GET"]
     allow_headers = ["content-type"]
     max_age       = 86400
   }
