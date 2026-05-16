@@ -9,6 +9,10 @@ import boto3
 
 TABLE_NAME = os.environ.get("TABLE_NAME", "temp1_telemetry")
 API_KEY = os.environ.get("API_KEY", "")
+CACHE_TTL = int(os.environ.get("CACHE_TTL", "300"))
+
+_cache: dict = {}
+
 PROBES = [
     "temp1_kitchen_probe0",
     "temp1_kitchen_probe1",
@@ -63,8 +67,12 @@ def handler(event: dict, context: object) -> dict:
 
     params = event.get("queryStringParameters") or {}
     hours = float(params.get("hours", "96"))
-    cutoff = int(time.time() - hours * 3600)
 
+    cached = _cache.get(hours)
+    if cached and time.time() - cached["ts"] < CACHE_TTL:
+        return cached["response"]
+
+    cutoff = int(time.time() - hours * 3600)
     dynamodb = boto3.resource("dynamodb")
     table = dynamodb.Table(TABLE_NAME)
 
@@ -76,7 +84,7 @@ def handler(event: dict, context: object) -> dict:
 
     rows.sort(key=lambda r: (r["device_id"], r["time"]))
 
-    return {
+    response = {
         "statusCode": 200,
         "headers": {
             "Content-Type": "application/json",
@@ -85,3 +93,5 @@ def handler(event: dict, context: object) -> dict:
         },
         "body": json.dumps(rows, cls=DecimalEncoder),
     }
+    _cache[hours] = {"ts": time.time(), "response": response}
+    return response
