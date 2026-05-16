@@ -75,6 +75,14 @@ Added logging to stderr (captured by CloudWatch) to observe container lifetime a
 - `cache miss hours=N nocache=False` — DynamoDB was queried
 - `cache hit hours=N` — response served from memory
 
+Cache lifetime has two independent components.
+
+The TTL (default 5 minutes) is controlled by our code — after it expires, the next request fetches fresh from DynamoDB even on a warm container.
+
+The container lifetime is controlled by AWS and is unpredictable — commonly ~15 minutes of inactivity before recycling, but not guaranteed.
+
+The cache resets at whichever comes first: TTL expiry or container recycle.
+
 To tail logs live:
 
 ```
