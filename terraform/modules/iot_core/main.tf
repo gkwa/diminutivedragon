@@ -114,6 +114,10 @@ output "dynamodb_table_name" {
   value = aws_dynamodb_table.telemetry.name
 }
 
+output "dynamodb_table_arn" {
+  value = aws_dynamodb_table.telemetry.arn
+}
+
 output "iot_role_arn" {
   value = aws_iam_role.iot_to_dynamodb.arn
 }

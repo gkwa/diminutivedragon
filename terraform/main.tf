@@ -8,6 +8,10 @@ terraform {
       source  = "hashicorp/tls"
       version = "~> 4.0"
     }
+    archive = {
+      source  = "hashicorp/archive"
+      version = "~> 2.0"
+    }
   }
 }
 
@@ -24,6 +28,17 @@ variable "staleness_threshold_minutes" {
 module "iot_core" {
   source                      = "./modules/iot_core"
   staleness_threshold_minutes = var.staleness_threshold_minutes
+}
+
+module "grafana_lambda" {
+  source     = "./modules/grafana_lambda"
+  table_name = module.iot_core.dynamodb_table_name
+  table_arn  = module.iot_core.dynamodb_table_arn
+}
+
+output "grafana_proxy_url" {
+  value       = module.grafana_lambda.function_url
+  description = "Lambda function URL to use as the Grafana Infinity data source endpoint"
 }
 
 variable "device_ids" {

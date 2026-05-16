@@ -1,0 +1,74 @@
+import datetime
+import decimal
+import json
+import os
+import time
+
+import boto3
+
+TABLE_NAME = os.environ.get("TABLE_NAME", "temp1_telemetry")
+PROBES = [
+    "temp1_kitchen_probe0",
+    "temp1_kitchen_probe1",
+    "temp1_kitchen_probe2",
+    "temp1_kitchen_probe3",
+]
+
+
+class DecimalEncoder(json.JSONEncoder):
+    def default(self, obj: object) -> object:
+        if isinstance(obj, decimal.Decimal):
+            return float(obj)
+        return super().default(obj)
+
+
+def query_probe(table: object, probe: str, cutoff: int) -> list[dict]:
+    kwargs: dict = {
+        "KeyConditionExpression": "device_id = :dev AND #ts > :cut",
+        "ExpressionAttributeNames": {"#ts": "timestamp"},
+        "ExpressionAttributeValues": {":dev": probe, ":cut": cutoff},
+    }
+    rows: list[dict] = []
+    while True:
+        response = table.query(**kwargs)
+        for item in response.get("Items", []):
+            ts = int(item["timestamp"])
+            rows.append(
+                {
+                    "device_id": str(item["device_id"]),
+                    "time": datetime.datetime.fromtimestamp(
+                        ts, tz=datetime.timezone.utc
+                    ).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "temperature_c": float(item["temperature"]),
+                }
+            )
+        last = response.get("LastEvaluatedKey")
+        if not last:
+            break
+        kwargs["ExclusiveStartKey"] = last
+    return rows
+
+
+def handler(event: dict, context: object) -> dict:
+    params = event.get("queryStringParameters") or {}
+    hours = float(params.get("hours", "3"))
+    cutoff = int(time.time() - hours * 3600)
+
+    dynamodb = boto3.resource("dynamodb")
+    table = dynamodb.Table(TABLE_NAME)
+
+    rows: list[dict] = []
+    for probe in PROBES:
+        rows.extend(query_probe(table, probe, cutoff))
+
+    rows.sort(key=lambda r: (r["device_id"], r["time"]))
+
+    return {
+        "statusCode": 200,
+        "headers": {
+            "Content-Type": "application/json",
+            "Access-Control-Allow-Origin": "*",
+            "Access-Control-Allow-Methods": "GET,OPTIONS",
+        },
+        "body": json.dumps(rows, cls=DecimalEncoder),
+    }
