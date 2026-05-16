@@ -2,7 +2,7 @@ default:
 	just --list
 
 deploy:
-	cd terraform && terraform init && terraform apply -auto-approve
+	cd terraform && terraform init && terraform apply -auto-approve -var-file=grafana.tfvars
 	mkdir -p esphome/certs
 	cd terraform && terraform output -json device_certs | jq -r '.temp1_kitchen' > ../esphome/certs/device-cert.pem
 	cd terraform && terraform output -json device_private_keys | jq -r '.temp1_kitchen' > ../esphome/certs/device-key.pem
