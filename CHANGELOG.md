@@ -51,6 +51,38 @@ A 5-minute refresh with the default 3-hour window costs approximately $0.06/mont
 
 ---
 
+## 2026-05-16 (continued)
+
+Improved Lambda proxy performance and observability.
+
+Parallelized the four DynamoDB probe queries using `concurrent.futures.ThreadPoolExecutor`.
+
+Previously the handler queried probe0, probe1, probe2, probe3 sequentially — total latency was the sum of all four.
+
+With parallel queries, latency is roughly the slowest single probe, giving approximately 4x improvement on large time windows.
+
+Added an in-memory response cache to speed up Grafana dashboard iteration.
+
+The cache is a module-level dict keyed by the `hours` parameter value with a configurable TTL (default 5 minutes, overridable via `CACHE_TTL` environment variable).
+
+Cache persists across invocations on a warm Lambda container and resets on cold start.
+
+Added a `?nocache=1` query parameter to bypass the cache when live data is needed — append it to the Grafana data source URL while iterating on a dashboard, remove it for normal monitoring.
+
+Added logging to stderr (captured by CloudWatch) to observe container lifetime and cache behavior:
+
+- `cold start` — printed once at module load time; indicates a new container was initialized
+- `cache miss hours=N nocache=False` — DynamoDB was queried
+- `cache hit hours=N` — response served from memory
+
+To tail logs live:
+
+```
+aws logs tail /aws/lambda/temp1_grafana_proxy --follow --region us-west-2
+```
+
+---
+
 ## 2026-05-15
 
 Recalibrated probe1 and probe2 using ice bath with thermalwells.
