@@ -64,27 +64,46 @@ resource "aws_lambda_function" "grafana_proxy" {
   }
 }
 
-resource "aws_lambda_permission" "public_url" {
-  statement_id           = "FunctionURLAllowPublicAccess"
-  action                 = "lambda:InvokeFunctionUrl"
-  function_name          = aws_lambda_function.grafana_proxy.function_name
-  principal              = "*"
-  function_url_auth_type = "NONE"
+resource "aws_lambda_permission" "apigw" {
+  statement_id  = "AllowAPIGatewayInvoke"
+  action        = "lambda:InvokeFunction"
+  function_name = aws_lambda_function.grafana_proxy.function_name
+  principal     = "apigateway.amazonaws.com"
+  source_arn    = "${aws_apigatewayv2_api.grafana_proxy.execution_arn}/*/*"
 }
 
-resource "aws_lambda_function_url" "grafana_proxy" {
-  function_name      = aws_lambda_function.grafana_proxy.function_name
-  authorization_type = "NONE"
+resource "aws_apigatewayv2_api" "grafana_proxy" {
+  name          = "temp1_grafana_proxy"
+  protocol_type = "HTTP"
 
-  cors {
+  cors_configuration {
     allow_origins = ["*"]
-    allow_methods = ["GET"]
+    allow_methods = ["GET", "OPTIONS"]
     allow_headers = ["content-type"]
     max_age       = 86400
   }
 }
 
+resource "aws_apigatewayv2_integration" "grafana_proxy" {
+  api_id                 = aws_apigatewayv2_api.grafana_proxy.id
+  integration_type       = "AWS_PROXY"
+  integration_uri        = aws_lambda_function.grafana_proxy.invoke_arn
+  payload_format_version = "2.0"
+}
+
+resource "aws_apigatewayv2_route" "grafana_proxy" {
+  api_id    = aws_apigatewayv2_api.grafana_proxy.id
+  route_key = "GET /"
+  target    = "integrations/${aws_apigatewayv2_integration.grafana_proxy.id}"
+}
+
+resource "aws_apigatewayv2_stage" "grafana_proxy" {
+  api_id      = aws_apigatewayv2_api.grafana_proxy.id
+  name        = "$default"
+  auto_deploy = true
+}
+
 output "function_url" {
-  value       = aws_lambda_function_url.grafana_proxy.function_url
+  value       = aws_apigatewayv2_stage.grafana_proxy.invoke_url
   description = "Configure this URL as the Grafana Infinity data source endpoint"
 }
