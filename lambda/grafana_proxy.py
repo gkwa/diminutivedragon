@@ -39,7 +39,7 @@ def query_probe(table: object, probe: str, cutoff: int) -> list[dict]:
                     "time": datetime.datetime.fromtimestamp(
                         ts, tz=datetime.timezone.utc
                     ).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                    "temperature_c": float(item["temperature"]),
+                    "temperature_f": round(float(item["temperature"]) * 9 / 5 + 32, 2),
                 }
             )
         last = response.get("LastEvaluatedKey")
