@@ -3,6 +3,7 @@ import datetime
 import decimal
 import json
 import os
+import sys
 import time
 
 import boto3
@@ -12,6 +13,8 @@ API_KEY = os.environ.get("API_KEY", "")
 CACHE_TTL = int(os.environ.get("CACHE_TTL", "300"))
 
 _cache: dict = {}
+
+print("cold start", file=sys.stderr)
 
 PROBES = [
     "temp1_kitchen_probe0",
@@ -71,7 +74,10 @@ def handler(event: dict, context: object) -> dict:
 
     cached = _cache.get(hours)
     if not nocache and cached and time.time() - cached["ts"] < CACHE_TTL:
+        print(f"cache hit hours={hours}", file=sys.stderr)
         return cached["response"]
+
+    print(f"cache miss hours={hours} nocache={nocache}", file=sys.stderr)
 
     cutoff = int(time.time() - hours * 3600)
     dynamodb = boto3.resource("dynamodb")
