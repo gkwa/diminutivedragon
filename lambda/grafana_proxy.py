@@ -1,3 +1,4 @@
+import concurrent.futures
 import datetime
 import decimal
 import json
@@ -67,9 +68,11 @@ def handler(event: dict, context: object) -> dict:
     dynamodb = boto3.resource("dynamodb")
     table = dynamodb.Table(TABLE_NAME)
 
-    rows: list[dict] = []
-    for probe in PROBES:
-        rows.extend(query_probe(table, probe, cutoff))
+    with concurrent.futures.ThreadPoolExecutor() as executor:
+        futures = [executor.submit(query_probe, table, probe, cutoff) for probe in PROBES]
+        rows: list[dict] = []
+        for future in concurrent.futures.as_completed(futures):
+            rows.extend(future.result())
 
     rows.sort(key=lambda r: (r["device_id"], r["time"]))
 
