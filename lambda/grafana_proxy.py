@@ -1,6 +1,8 @@
+import base64
 import concurrent.futures
 import datetime
 import decimal
+import gzip
 import json
 import os
 import sys
@@ -58,6 +60,29 @@ def query_probe(table: object, probe: str, cutoff: int) -> list[dict]:
     return rows
 
 
+def build_response(rows: list[dict], accept_encoding: str) -> dict:
+    body_str = json.dumps(rows, cls=DecimalEncoder)
+    headers = {
+        "Content-Type": "application/json",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET,OPTIONS",
+    }
+    if "gzip" in accept_encoding:
+        compressed = gzip.compress(body_str.encode("utf-8"), compresslevel=6)
+        headers["Content-Encoding"] = "gzip"
+        return {
+            "statusCode": 200,
+            "headers": headers,
+            "body": base64.b64encode(compressed).decode("ascii"),
+            "isBase64Encoded": True,
+        }
+    return {
+        "statusCode": 200,
+        "headers": headers,
+        "body": body_str,
+    }
+
+
 def handler(event: dict, context: object) -> dict:
     if API_KEY:
         provided = (event.get("headers") or {}).get("x-api-key", "")
@@ -71,11 +96,12 @@ def handler(event: dict, context: object) -> dict:
     params = event.get("queryStringParameters") or {}
     hours = float(params.get("hours", "96"))
     nocache = params.get("nocache", "0") not in ("0", "")
+    accept_encoding = (event.get("headers") or {}).get("accept-encoding", "")
 
     cached = _cache.get(hours)
     if not nocache and cached and time.time() - cached["ts"] < CACHE_TTL:
         print(f"cache hit hours={hours}", file=sys.stderr)
-        return cached["response"]
+        return build_response(cached["rows"], accept_encoding)
 
     print(f"cache miss hours={hours} nocache={nocache}", file=sys.stderr)
 
@@ -91,14 +117,5 @@ def handler(event: dict, context: object) -> dict:
 
     rows.sort(key=lambda r: (r["device_id"], r["time"]))
 
-    response = {
-        "statusCode": 200,
-        "headers": {
-            "Content-Type": "application/json",
-            "Access-Control-Allow-Origin": "*",
-            "Access-Control-Allow-Methods": "GET,OPTIONS",
-        },
-        "body": json.dumps(rows, cls=DecimalEncoder),
-    }
-    _cache[hours] = {"ts": time.time(), "response": response}
-    return response
+    _cache[hours] = {"ts": time.time(), "rows": rows}
+    return build_response(rows, accept_encoding)
