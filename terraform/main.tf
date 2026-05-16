@@ -12,6 +12,10 @@ terraform {
       source  = "hashicorp/archive"
       version = "~> 2.0"
     }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.0"
+    }
   }
 }
 
@@ -39,6 +43,12 @@ module "grafana_lambda" {
 output "grafana_proxy_url" {
   value       = module.grafana_lambda.function_url
   description = "Lambda function URL to use as the Grafana Infinity data source endpoint"
+}
+
+output "grafana_proxy_api_key" {
+  value       = module.grafana_lambda.api_key
+  sensitive   = true
+  description = "API key to set as x-api-key header in the Grafana Infinity data source"
 }
 
 variable "device_ids" {

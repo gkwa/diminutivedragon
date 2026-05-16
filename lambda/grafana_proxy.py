@@ -7,6 +7,7 @@ import time
 import boto3
 
 TABLE_NAME = os.environ.get("TABLE_NAME", "temp1_telemetry")
+API_KEY = os.environ.get("API_KEY", "")
 PROBES = [
     "temp1_kitchen_probe0",
     "temp1_kitchen_probe1",
@@ -50,6 +51,15 @@ def query_probe(table: object, probe: str, cutoff: int) -> list[dict]:
 
 
 def handler(event: dict, context: object) -> dict:
+    if API_KEY:
+        provided = (event.get("headers") or {}).get("x-api-key", "")
+        if provided != API_KEY:
+            return {
+                "statusCode": 403,
+                "headers": {"Content-Type": "application/json"},
+                "body": '{"message":"Forbidden"}',
+            }
+
     params = event.get("queryStringParameters") or {}
     hours = float(params.get("hours", "3"))
     cutoff = int(time.time() - hours * 3600)

@@ -48,6 +48,11 @@ resource "aws_iam_role_policy" "lambda_policy" {
   })
 }
 
+resource "random_password" "api_key" {
+  length  = 32
+  special = false
+}
+
 resource "aws_lambda_function" "grafana_proxy" {
   filename         = data.archive_file.lambda_zip.output_path
   function_name    = "temp1_grafana_proxy"
@@ -60,6 +65,7 @@ resource "aws_lambda_function" "grafana_proxy" {
   environment {
     variables = {
       TABLE_NAME = var.table_name
+      API_KEY    = random_password.api_key.result
     }
   }
 }
@@ -101,6 +107,11 @@ resource "aws_apigatewayv2_stage" "grafana_proxy" {
   api_id      = aws_apigatewayv2_api.grafana_proxy.id
   name        = "$default"
   auto_deploy = true
+}
+
+output "api_key" {
+  value     = random_password.api_key.result
+  sensitive = true
 }
 
 output "function_url" {
