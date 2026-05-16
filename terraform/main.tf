@@ -16,7 +16,21 @@ terraform {
       source  = "hashicorp/random"
       version = "~> 3.0"
     }
+    grafana = {
+      source  = "grafana/grafana"
+      version = "~> 3.0"
+    }
   }
+}
+
+variable "grafana_token" {
+  type      = string
+  sensitive = true
+}
+
+provider "grafana" {
+  url  = "https://taylormonacelli1.grafana.net"
+  auth = var.grafana_token
 }
 
 provider "aws" {
