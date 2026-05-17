@@ -107,7 +107,9 @@ def handler(event: dict, context: object) -> dict:
         to_ts = int(time.time())
         from_ts = to_ts - int(hours * 3600)
 
-    cache_key = (from_ts, to_ts)
+    from_bucket = (from_ts // CACHE_TTL) * CACHE_TTL
+    to_bucket = (to_ts // CACHE_TTL) * CACHE_TTL
+    cache_key = (from_bucket, to_bucket)
     cached = _cache.get(cache_key)
     if not nocache and cached and time.time() - cached["ts"] < CACHE_TTL:
         print(f"cache hit from={from_ts} to={to_ts}", file=sys.stderr)
@@ -119,7 +121,7 @@ def handler(event: dict, context: object) -> dict:
     table = dynamodb.Table(TABLE_NAME)
 
     with concurrent.futures.ThreadPoolExecutor() as executor:
-        futures = [executor.submit(query_probe, table, probe, from_ts, to_ts) for probe in PROBES]
+        futures = [executor.submit(query_probe, table, probe, from_bucket, to_bucket) for probe in PROBES]
         rows: list[dict] = []
         for future in concurrent.futures.as_completed(futures):
             rows.extend(future.result())

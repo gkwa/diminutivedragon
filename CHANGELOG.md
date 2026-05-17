@@ -43,6 +43,24 @@ the query itself to the time range.
 
 ## 2026-05-17 (continued)
 
+Restored in-memory caching for time-range queries.
+
+The previous change keyed the cache on exact `(from_ts, to_ts)` epoch values.
+
+Because Grafana's `${__to}` is always "now", every dashboard refresh produced a unique
+key and every request was a cache miss — caching was effectively broken.
+
+Fix: quantize both timestamps to CACHE_TTL-sized buckets before using them as the cache
+key and the DynamoDB query bounds.
+
+Requests within the same bucket window share a cache entry and a single DynamoDB query.
+
+Staleness is the same as before — at most CACHE_TTL seconds (default 5 minutes).
+
+---
+
+## 2026-05-17 (continued)
+
 Bumped probe2 offset to close 0.34°F gap with probe1.
 
 Observed probe1 − probe2 = 0.34°F over 10 readings; target is zero gap.
