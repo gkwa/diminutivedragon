@@ -11,6 +11,28 @@ For line-level detail, see `git log`.
 
 ---
 
+## 2026-05-17
+
+Recalibrated probe1 and probe2 using ice bath with thermalwells (verification pass after 2026-05-15 calibration).
+
+Extra ice was added mid-session which lowered the bath temperature and accelerated cooling.
+Probe1 depth was also adjusted mid-session after sluggish initial cooling indicated shallow immersion.
+
+Stable ice bath readings (filtered, with prior offsets active):
+
+- probe1: 0.00°C (hardware raw 1.1875°C)
+- probe2: 0.81°C (hardware raw 1.125°C)
+
+Probe1 read exactly 0.00°C at plateau, confirming the 2026-05-15 calibration offset (-1.1875) remains correct — no change applied.
+
+Probe2 offset updated: -0.3125 → -1.125 (shift of -0.8125).
+
+Post-flash verification pending — remove probes from ice bath and allow to return to room temperature, then check all four probes read consistently.
+
+Note: probe0 and probe3 recalibration deferred to a future session.
+
+---
+
 ## 2026-05-16
 
 Added a Grafana Cloud dashboard displaying live temperature data from all four probes.

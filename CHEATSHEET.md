@@ -221,8 +221,8 @@ docker run --rm \
 
 # Current calibration offsets (ice bath / thermalwell method):
 #   probe0: -0.875   (2026-05-12)
-#   probe1: -1.1875  (2026-05-15, thermalwell + reference correction)
-#   probe2: -0.3125  (2026-05-15, thermalwell + reference correction)
+#   probe1: -1.1875  (2026-05-15, confirmed correct 2026-05-17)
+#   probe2: -1.125   (2026-05-17, updated from -0.3125)
 #   probe3: -0.625   (2026-05-12)
 
 # ── Infrastructure ─────────────────────────────────────────────────────
