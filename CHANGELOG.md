@@ -13,6 +13,20 @@ For line-level detail, see `git log`.
 
 ## 2026-05-17 (continued)
 
+Bumped probe2 offset to close 0.34°F gap with probe1.
+
+Observed probe1 − probe2 = 0.34°F over 10 readings; target is zero gap.
+
+0.34°F = 0.1889°C, rounded to nearest 0.0625°C DS18B20 step = 0.1875°C.
+
+Probe2 offset updated: -0.25 → -0.0625 (shift of +0.1875°C).
+
+Compiled and OTA-flashed the updated firmware.
+
+---
+
+## 2026-05-17 (continued)
+
 Applied second +0.6°F reference thermometer correction to probe2.
 
 0.6°F = 0.3333°C, rounded to nearest 0.0625°C DS18B20 step = 0.3125°C.
