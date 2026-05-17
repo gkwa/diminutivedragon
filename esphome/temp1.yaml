@@ -57,7 +57,7 @@ sensor:
     name: "p1"
     update_interval: 30s
     filters:
-      - offset: -1.1875
+      - offset: -0.625
     on_value:
       then:
         - mqtt.publish:
