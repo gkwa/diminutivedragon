@@ -13,6 +13,32 @@ For line-level detail, see `git log`.
 
 ## 2026-05-17 (continued)
 
+Added time-range-scoped querying to the Lambda proxy so Grafana legend statistics
+(Min, Max, Mean) reflect only the data visible in the dashboard time range.
+
+Previously the Lambda accepted only a `?hours=N` parameter, which always returned data from
+`now - hours` to `now` regardless of what time window the Grafana dashboard was displaying.
+
+This caused the Grafana legend to show all-time statistics over the full query window (default
+96 hours), not the narrower visible range.
+
+The fix adds `from` and `to` query parameters (Unix epoch milliseconds, matching Grafana's
+`${__from}` and `${__to}` built-in variables).
+
+When both are present the Lambda queries DynamoDB with a `BETWEEN :from_ts AND :to_ts`
+key condition, scoping the returned rows to exactly the dashboard time range.
+
+The `?hours=N` fallback is retained for backward compatibility and direct URL access.
+
+The in-memory cache key was updated from `hours` (a float) to `(from_ts, to_ts)` (a tuple)
+so different time windows are cached independently.
+
+To activate in Grafana: edit the Infinity data source URL and append `?from=${__from}&to=${__to}`.
+
+---
+
+## 2026-05-17 (continued)
+
 Bumped probe2 offset to close 0.34°F gap with probe1.
 
 Observed probe1 − probe2 = 0.34°F over 10 readings; target is zero gap.

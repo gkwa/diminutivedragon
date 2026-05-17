@@ -33,11 +33,11 @@ class DecimalEncoder(json.JSONEncoder):
         return super().default(obj)
 
 
-def query_probe(table: object, probe: str, cutoff: int) -> list[dict]:
+def query_probe(table: object, probe: str, from_ts: int, to_ts: int) -> list[dict]:
     kwargs: dict = {
-        "KeyConditionExpression": "device_id = :dev AND #ts > :cut",
+        "KeyConditionExpression": "device_id = :dev AND #ts BETWEEN :from_ts AND :to_ts",
         "ExpressionAttributeNames": {"#ts": "timestamp"},
-        "ExpressionAttributeValues": {":dev": probe, ":cut": cutoff},
+        "ExpressionAttributeValues": {":dev": probe, ":from_ts": from_ts, ":to_ts": to_ts},
     }
     rows: list[dict] = []
     while True:
@@ -94,28 +94,37 @@ def handler(event: dict, context: object) -> dict:
             }
 
     params = event.get("queryStringParameters") or {}
-    hours = float(params.get("hours", "96"))
     nocache = params.get("nocache", "0") not in ("0", "")
     accept_encoding = (event.get("headers") or {}).get("accept-encoding", "")
 
-    cached = _cache.get(hours)
+    from_ms = params.get("from")
+    to_ms = params.get("to")
+    if from_ms and to_ms:
+        from_ts = int(from_ms) // 1000
+        to_ts = int(to_ms) // 1000
+    else:
+        hours = float(params.get("hours", "96"))
+        to_ts = int(time.time())
+        from_ts = to_ts - int(hours * 3600)
+
+    cache_key = (from_ts, to_ts)
+    cached = _cache.get(cache_key)
     if not nocache and cached and time.time() - cached["ts"] < CACHE_TTL:
-        print(f"cache hit hours={hours}", file=sys.stderr)
+        print(f"cache hit from={from_ts} to={to_ts}", file=sys.stderr)
         return build_response(cached["rows"], accept_encoding)
 
-    print(f"cache miss hours={hours} nocache={nocache}", file=sys.stderr)
+    print(f"cache miss from={from_ts} to={to_ts} nocache={nocache}", file=sys.stderr)
 
-    cutoff = int(time.time() - hours * 3600)
     dynamodb = boto3.resource("dynamodb")
     table = dynamodb.Table(TABLE_NAME)
 
     with concurrent.futures.ThreadPoolExecutor() as executor:
-        futures = [executor.submit(query_probe, table, probe, cutoff) for probe in PROBES]
+        futures = [executor.submit(query_probe, table, probe, from_ts, to_ts) for probe in PROBES]
         rows: list[dict] = []
         for future in concurrent.futures.as_completed(futures):
             rows.extend(future.result())
 
     rows.sort(key=lambda r: (r["device_id"], r["time"]))
 
-    _cache[hours] = {"ts": time.time(), "rows": rows}
+    _cache[cache_key] = {"ts": time.time(), "rows": rows}
     return build_response(rows, accept_encoding)
