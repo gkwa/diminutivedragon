@@ -10,6 +10,10 @@ resource "aws_iot_thing" "this" {
 resource "aws_iot_policy" "this" {
   name = "temp1_policy_${var.device_id}"
 
+  tags = {
+    Project = "diminutivedragon"
+  }
+
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [

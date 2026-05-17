@@ -17,6 +17,10 @@ data "archive_file" "lambda_zip" {
 resource "aws_iam_role" "lambda" {
   name = "temp1_grafana_proxy_role"
 
+  tags = {
+    Project = "diminutivedragon"
+  }
+
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
@@ -68,6 +72,10 @@ resource "aws_lambda_function" "grafana_proxy" {
       API_KEY    = random_password.api_key.result
     }
   }
+
+  tags = {
+    Project = "diminutivedragon"
+  }
 }
 
 resource "aws_lambda_permission" "apigw" {
@@ -88,6 +96,10 @@ resource "aws_apigatewayv2_api" "grafana_proxy" {
     allow_headers = ["content-type"]
     max_age       = 86400
   }
+
+  tags = {
+    Project = "diminutivedragon"
+  }
 }
 
 resource "aws_apigatewayv2_integration" "grafana_proxy" {
@@ -107,6 +119,10 @@ resource "aws_apigatewayv2_stage" "grafana_proxy" {
   api_id      = aws_apigatewayv2_api.grafana_proxy.id
   name        = "$default"
   auto_deploy = true
+
+  tags = {
+    Project = "diminutivedragon"
+  }
 }
 
 output "api_key" {

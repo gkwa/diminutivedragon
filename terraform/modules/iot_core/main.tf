@@ -23,12 +23,16 @@ resource "aws_dynamodb_table" "telemetry" {
   deletion_protection_enabled = false
   table_class                 = "STANDARD"
   tags = {
-    Project = "TEMP-1"
+    Project = "diminutivedragon"
   }
 }
 
 resource "aws_iam_role" "iot_to_dynamodb" {
   name = "temp1_iot_to_dynamodb_role"
+
+  tags = {
+    Project = "diminutivedragon"
+  }
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -69,6 +73,10 @@ resource "aws_iot_topic_rule" "telemetry_to_dynamodb" {
   sql         = "SELECT * FROM 'dt/temp-1/+/telemetry'"
   sql_version = "2016-03-23"
 
+  tags = {
+    Project = "diminutivedragon"
+  }
+
   dynamodbv2 {
     put_item {
       table_name = aws_dynamodb_table.telemetry.name
@@ -83,6 +91,10 @@ data "aws_ssm_parameter" "alert_email" {
 
 resource "aws_sns_topic" "alerts" {
   name = "temp1_alerts"
+
+  tags = {
+    Project = "diminutivedragon"
+  }
 }
 
 resource "aws_sns_topic_subscription" "email" {
@@ -108,6 +120,10 @@ resource "aws_cloudwatch_metric_alarm" "staleness" {
   datapoints_to_alarm = 1
   alarm_actions       = [aws_sns_topic.alerts.arn]
   ok_actions          = [aws_sns_topic.alerts.arn]
+
+  tags = {
+    Project = "diminutivedragon"
+  }
 }
 
 output "dynamodb_table_name" {
