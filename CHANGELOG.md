@@ -13,6 +13,18 @@ For line-level detail, see `git log`.
 
 ## 2026-05-17 (continued)
 
+Applied +0.5°F reference thermometer correction to probe2.
+
+0.5°F = 0.2778°C, rounded to nearest 0.0625°C DS18B20 step = 0.25°C.
+
+Probe2 offset updated: -1.125 → -0.875 (shift of +0.25°C).
+
+Compiled and OTA-flashed the updated firmware.
+
+---
+
+## 2026-05-17 (continued)
+
 Applied two consecutive +1°F reference thermometer corrections to probe1.
 
 A reference thermometer placed alongside probe1 showed it reading approximately 1°F too low.

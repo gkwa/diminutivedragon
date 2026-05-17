@@ -72,7 +72,7 @@ sensor:
     name: "p2"
     update_interval: 30s
     filters:
-      - offset: -1.125
+      - offset: -0.875
     on_value:
       then:
         - mqtt.publish:
