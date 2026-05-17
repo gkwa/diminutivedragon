@@ -43,6 +43,30 @@ the query itself to the time range.
 
 ## 2026-05-17 (continued)
 
+Confirmed that Grafana Infinity plugin variable substitution only works in the panel query
+URL, not in the data source base URL or the data source URL query params section.
+
+Setting `?from=${__from}&to=${__to}` in the data source base URL has no effect — Grafana
+evaluates data source settings as static config at save time, not at query time.
+
+Variable substitution (including built-in time range variables) only happens in the URL
+field inside each panel's query editor.
+
+The data source base URL was reverted to the bare endpoint.
+
+Every panel must explicitly set its query URL to:
+
+```
+https://tf9febght8.execute-api.us-west-2.amazonaws.com/?from=${__from}&to=${__to}
+```
+
+This was verified manually: changing the time range in Grafana recalculated the legend
+Min/Max/Mean correctly once the params were in the panel query URL.
+
+---
+
+## 2026-05-17 (continued)
+
 Restored in-memory caching for time-range queries.
 
 The previous change keyed the cache on exact `(from_ts, to_ts)` epoch values.
