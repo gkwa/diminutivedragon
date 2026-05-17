@@ -35,6 +35,10 @@ so different time windows are cached independently.
 
 To activate in Grafana: edit the Infinity data source URL and append `?from=${__from}&to=${__to}`.
 
+Reference: https://github.com/grafana/grafana/issues/25450 — Grafana maintainer confirmed
+legend values are calculated from query results, not the visible viewport; fix is to scope
+the query itself to the time range.
+
 ---
 
 ## 2026-05-17 (continued)
