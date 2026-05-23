@@ -9,6 +9,7 @@ import datetime
 import json
 import os
 import sys
+import time
 import urllib.request
 
 
@@ -138,6 +139,7 @@ def main() -> None:
         end_epoch_ms = to_epoch_ms(end_time) if end_time else None
         annotation_id = post_annotation(dashboard_id, epoch_ms, label, color, end_epoch_ms)
         print(f"Added annotation id={annotation_id} time={timestamp} label={label}", file=sys.stderr)
+        time.sleep(0.5)
 
 
 if __name__ == "__main__":
