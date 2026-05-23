@@ -227,9 +227,15 @@ docker run --rm \
 
 # ── Grafana annotations ────────────────────────────────────────────────
 
-# Token lives in terraform/grafana.tfvars
 # Dashboard: https://taylormonacelli1.grafana.net/d/tatmmtv/
+#
+# Token is a Grafana Cloud service account token stored in:
+#   terraform/grafana.tfvars  (gitignored)
+#
+# To view it:
+grep grafana_token terraform/grafana.tfvars
 
+# Annotate — token is read from terraform/grafana.tfvars automatically:
 GRAFANA_TOKEN=$(grep grafana_token terraform/grafana.tfvars | awk -F'"' '{print $2}') \
   ./scripts/annotate-grafana.py \
   --time 2026-05-21T23:30:00 --label feed_time \
