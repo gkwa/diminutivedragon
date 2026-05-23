@@ -14,7 +14,7 @@ import urllib.request
 
 GRAFANA_URL = os.environ.get("GRAFANA_URL", "https://taylormonacelli1.grafana.net")
 GRAFANA_TOKEN = os.environ.get("GRAFANA_TOKEN", "")
-DASHBOARD_UID = os.environ.get("DASHBOARD_UID", "")
+DASHBOARD_UID = os.environ.get("DASHBOARD_UID", "tatmmtv")
 
 
 def auth_header() -> str:
@@ -103,7 +103,7 @@ def parse_args() -> argparse.Namespace:
             "environment variables:\n\n"
             "  GRAFANA_URL       Grafana instance URL (default: https://taylormonacelli1.grafana.net)\n"
             "  GRAFANA_TOKEN     Service account token (required)\n"
-            "  DASHBOARD_UID     Dashboard UID from the URL /d/<uid>/... (required)\n"
+            "  DASHBOARD_UID     Dashboard UID (default: tatmmtv)\n"
         ),
     )
     parser.add_argument("--time", dest="times", action="append", metavar="TIMESTAMP", help="annotation start time (repeatable)")
@@ -122,10 +122,6 @@ def main() -> None:
 
     if not GRAFANA_TOKEN:
         print("error: GRAFANA_TOKEN environment variable is required", file=sys.stderr)
-        sys.exit(1)
-
-    if not DASHBOARD_UID:
-        print("error: DASHBOARD_UID environment variable is required", file=sys.stderr)
         sys.exit(1)
 
     data = fetch_dashboard()
