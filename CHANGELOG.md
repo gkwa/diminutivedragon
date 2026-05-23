@@ -5,6 +5,22 @@ For line-level detail, see `git log`.
 
 ---
 
+## 2026-05-22
+
+Added `scripts/annotate-grafana.py` to post timestamped annotations to the Grafana Cloud
+dashboard (`tatmmtv`) via the HTTP API.
+
+Ported from the wonderfulwren project and adapted for Grafana Cloud: authentication uses
+a Bearer service account token (`GRAFANA_TOKEN`) instead of Basic user/password.
+
+The dashboard UID and Grafana URL are defaulted in the script so only `GRAFANA_TOKEN` is
+required at runtime.
+
+Token is read from `terraform/grafana.tfvars` at call time — it is not stored in the script
+or CHEATSHEET.
+
+---
+
 ## Upcoming
 
 - Recalibrate probe0 and probe3 (thermalwell ice bath, same process as 2026-05-15)

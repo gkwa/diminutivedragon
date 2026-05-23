@@ -225,6 +225,17 @@ docker run --rm \
 #   probe2: -1.125   (2026-05-17, updated from -0.3125)
 #   probe3: -0.625   (2026-05-12)
 
+# ── Grafana annotations ────────────────────────────────────────────────
+
+# Token lives in terraform/grafana.tfvars
+# Dashboard: https://taylormonacelli1.grafana.net/d/tatmmtv/
+
+GRAFANA_TOKEN=$(grep grafana_token terraform/grafana.tfvars | awk -F'"' '{print $2}') \
+  ./scripts/annotate-grafana.py \
+  --time 2026-05-21T23:30:00 --label feed_time \
+  --time 2026-05-22T09:46:00 --label peak_time \
+  --time 2026-05-22T10:10:00 --label mix
+
 # ── Infrastructure ─────────────────────────────────────────────────────
 
 # Deploy / update all AWS resources
