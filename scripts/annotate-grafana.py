@@ -39,8 +39,17 @@ def api_post(path: str, payload: dict) -> dict:
         headers={"Authorization": auth_header(), "Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(req) as resp:
-        return json.loads(resp.read())
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req) as resp:
+                return json.loads(resp.read())
+        except urllib.error.HTTPError as exc:
+            if exc.code != 429 or attempt == 4:
+                raise
+            delay = 2 ** attempt * 2
+            print(f"429 rate limited — retrying in {delay}s", file=sys.stderr)
+            time.sleep(delay)
+    raise RuntimeError("unreachable")
 
 
 def to_epoch_ms(timestamp: str) -> int:
@@ -139,7 +148,7 @@ def main() -> None:
         end_epoch_ms = to_epoch_ms(end_time) if end_time else None
         annotation_id = post_annotation(dashboard_id, epoch_ms, label, color, end_epoch_ms)
         print(f"Added annotation id={annotation_id} time={timestamp} label={label}", file=sys.stderr)
-        time.sleep(0.5)
+        time.sleep(1)
 
 
 if __name__ == "__main__":
