@@ -236,8 +236,10 @@ docker run --rm \
 grep grafana_token terraform/grafana.tfvars
 
 # Annotate — token is read from terraform/grafana.tfvars automatically:
-GRAFANA_TOKEN=$(grep grafana_token terraform/grafana.tfvars | awk -F'"' '{print $2}') \
-  ./scripts/annotate-grafana.py \
+# (run from any directory)
+GRAFANA_TOKEN=$(grep grafana_token ~/pdev/taylormonacelli/diminutivedragon/terraform/grafana.tfvars | awk -F'"' '{print $2}') \
+  uv run --directory ~/pdev/taylormonacelli/diminutivedragon \
+  scripts/annotate-grafana.py \
   --time 2026-05-21T23:30:00 --label feed_time \
   --time 2026-05-22T09:46:00 --label peak_time \
   --time 2026-05-22T10:10:00 --label mix
