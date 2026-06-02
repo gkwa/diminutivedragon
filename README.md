@@ -109,15 +109,26 @@ esphome/
 
 ### 0. Create SSM Parameters
 
-Terraform reads the alert email address from SSM Parameter Store rather than a variable file.
-Create it once before the first `terraform apply`:
+Two SSM parameters must exist before `terraform apply` and before the annotation scripts work.
+Neither is managed by Terraform — create them once out of band.
+
+**Alert email** (free Standard String — read by Terraform at plan time):
 
 ```bash
 aws ssm put-parameter --name /temp1/alert_email --value "you@example.com" --type String
 ```
 
-This is a free Standard String parameter.
-To update the address later, add `--overwrite` to the same command.
+**Grafana service account token** (free SecureString — read by annotation scripts at runtime):
+
+```bash
+aws ssm put-parameter --name /diminutivedragon/grafana_token --value "YOUR_GRAFANA_TOKEN" --type SecureString --region us-west-2
+```
+
+The Grafana token is also stored in `terraform/grafana.tfvars` (gitignored) for use by the
+Terraform Grafana provider.
+That file must exist before `terraform apply` regardless of whether the SSM parameter exists.
+
+To update either parameter later, add `--overwrite` to the same command.
 
 ### 1. Provision Infrastructure
 
