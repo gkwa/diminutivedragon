@@ -5,6 +5,26 @@ For line-level detail, see `git log`.
 
 ---
 
+## 2026-06-02
+
+Migrated Grafana token storage from the local `terraform/grafana.tfvars` file to AWS SSM
+Parameter Store (`/diminutivedragon/grafana_token`, region `us-west-2`, type `SecureString`).
+
+The SSM parameter was created out of band with the AWS CLI and is not managed by Terraform,
+so the secret does not appear in Terraform state.
+
+`scripts/annotate-grafana.py` and `scripts/clear-annotations.py` now use boto3 to fetch the
+token from SSM at runtime.
+The `GRAFANA_TOKEN` environment variable still works as a local override.
+
+This removes the dependency on a local file path from any cloud skill or remote agent that
+calls these scripts.
+
+To rotate the token:
+`aws ssm put-parameter --name /diminutivedragon/grafana_token --value "NEW_TOKEN" --type SecureString --region us-west-2 --overwrite`
+
+---
+
 ## 2026-05-22
 
 Added `scripts/annotate-grafana.py` to post timestamped annotations to the Grafana Cloud
@@ -16,8 +36,8 @@ a Bearer service account token (`GRAFANA_TOKEN`) instead of Basic user/password.
 The dashboard UID and Grafana URL are defaulted in the script so only `GRAFANA_TOKEN` is
 required at runtime.
 
-Token is read from `terraform/grafana.tfvars` at call time — it is not stored in the script
-or CHEATSHEET.
+Token was originally read from `terraform/grafana.tfvars` at call time; migrated to SSM
+Parameter Store on 2026-06-02.
 
 ---
 
