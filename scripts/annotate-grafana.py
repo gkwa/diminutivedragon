@@ -1,10 +1,14 @@
 #!/usr/bin/env -S uv run
 # /// script
 # requires-python = ">=3.12"
+# dependencies = [
+#   "boto3",
+# ]
 # ///
 """Add timestamped annotations to a Grafana dashboard via the HTTP API."""
 
 import argparse
+import boto3
 import datetime
 import json
 import os
@@ -14,12 +18,25 @@ import urllib.request
 
 
 GRAFANA_URL = os.environ.get("GRAFANA_URL", "https://taylormonacelli1.grafana.net")
-GRAFANA_TOKEN = os.environ.get("GRAFANA_TOKEN", "")
 DASHBOARD_UID = os.environ.get("DASHBOARD_UID", "tatmmtv")
+
+_GRAFANA_TOKEN: str = ""
+
+
+def _resolve_token() -> str:
+    global _GRAFANA_TOKEN
+    if _GRAFANA_TOKEN:
+        return _GRAFANA_TOKEN
+    _GRAFANA_TOKEN = os.environ.get("GRAFANA_TOKEN", "")
+    if _GRAFANA_TOKEN:
+        return _GRAFANA_TOKEN
+    ssm = boto3.client("ssm", region_name="us-west-2")
+    _GRAFANA_TOKEN = ssm.get_parameter(Name="/diminutivedragon/grafana_token", WithDecryption=True)["Parameter"]["Value"]
+    return _GRAFANA_TOKEN
 
 
 def auth_header() -> str:
-    return f"Bearer {GRAFANA_TOKEN}"
+    return f"Bearer {_resolve_token()}"
 
 
 def api_get(path: str) -> dict:
@@ -128,10 +145,6 @@ def main() -> None:
 
     if not args.times:
         print("error: at least one --time is required", file=sys.stderr)
-        sys.exit(1)
-
-    if not GRAFANA_TOKEN:
-        print("error: GRAFANA_TOKEN environment variable is required", file=sys.stderr)
         sys.exit(1)
 
     data = fetch_dashboard()
