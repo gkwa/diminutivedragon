@@ -9,3 +9,4 @@ terraform/terraform.tfstate
 terraform/terraform.tfstate.backup
 terraform/*.tfvars
 !terraform/terraform.tfvars
+terraform/*.tfplan
