@@ -64,7 +64,8 @@ resource "aws_lambda_function" "grafana_proxy" {
   handler          = "grafana_proxy.handler"
   runtime          = "python3.12"
   source_code_hash = data.archive_file.lambda_zip.output_base64sha256
-  timeout          = 30
+  timeout          = 60
+  memory_size      = 1024
 
   environment {
     variables = {
