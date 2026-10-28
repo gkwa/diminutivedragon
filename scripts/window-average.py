@@ -15,7 +15,6 @@ import zoneinfo
 import telemetry_cache
 
 LOCAL = zoneinfo.ZoneInfo("America/Los_Angeles")
-GAP = 300
 
 
 def f(c: float) -> float:
@@ -26,27 +25,16 @@ def clock(text: str) -> datetime.time:
     return datetime.datetime.strptime(text, "%H:%M").time()
 
 
-def hm(seconds: int) -> str:
-    h, m = divmod(round(seconds / 60), 60)
-    return f"{h}h{m:02d}m" if h else f"{m}m"
-
-
 def window_row(device: str, start: datetime.datetime, end: datetime.datetime) -> str:
     lo, hi = int(start.timestamp()), int(end.timestamp())
     label = f"{start:%a %m-%d}"
     rows = telemetry_cache.readings(device, lo, hi)
     if len(rows) < 2:
-        return f"| {label} | | | | {hm(hi - lo)} |"
+        return f"| {label} | |"
     pairs = list(zip(rows, rows[1:]))
     area = sum((t2 - t1) * (v1 + v2) / 2 for (t1, v1), (t2, v2) in pairs)
     avg = area / (rows[-1][0] - rows[0][0])
-    edges = [rows[0][0] - lo, hi - rows[-1][0]]
-    missing = sum(t2 - t1 for (t1, _), (t2, _) in pairs if t2 - t1 > GAP) + sum(e for e in edges if e > GAP)
-    temps = [v for _, v in rows]
-    return (
-        f"| {label} | {f(avg):.1f}°F | {f(min(temps)):.1f}°F | {f(max(temps)):.1f}°F"
-        f" | {hm(missing) if missing else ''} |"
-    )
+    return f"| {label} | {f(avg):.1f}°F |"
 
 
 def main() -> None:
@@ -61,8 +49,8 @@ def main() -> None:
     logging.basicConfig(level=max(logging.WARNING - 10 * args.verbose, logging.DEBUG))
 
     device = f"temp1_kitchen_probe{args.probe}"
-    print("| start | avg | min | max | missing |")
-    print("|---|---|---|---|---|")
+    print("| start | avg |")
+    print("|---|---|")
     for back in range(args.days):
         end_day = args.end_date - datetime.timedelta(days=back)
         end = datetime.datetime.combine(end_day, args.end, LOCAL)
