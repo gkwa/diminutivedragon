@@ -120,6 +120,11 @@ aws dynamodb query \
 | python3 -c "$FMT" \
 | python3 -c "$C2F"
 
+# Time-weighted average over the same clock window on consecutive days.
+# Readings are cached per probe per UTC day in /Users/mtm/.cache/diminutivedragon;
+# finished days come from disk, only the current day hits DynamoDB.
+uv run --no-active --script /Users/mtm/pdev/taylormonacelli/diminutivedragon/scripts/window-average.py --start 15:00 --end 11:00 --days 4 --probe 2
+
 # ── DynamoDB record counts ─────────────────────────────────────────────
 # Approximate total (no scan; AWS updates this every ~6 h — may lag)
 aws dynamodb describe-table --table-name temp1_telemetry --query 'Table.ItemCount'
