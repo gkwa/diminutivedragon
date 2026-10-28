@@ -26,24 +26,27 @@ def clock(text: str) -> datetime.time:
     return datetime.datetime.strptime(text, "%H:%M").time()
 
 
-def window_line(device: str, start: datetime.datetime, end: datetime.datetime) -> str:
-    label = f"{start:%a %m-%d %H:%M} -> {end:%a %m-%d %H:%M}"
-    rows = telemetry_cache.readings(device, int(start.timestamp()), int(end.timestamp()))
+def hm(seconds: int) -> str:
+    h, m = divmod(round(seconds / 60), 60)
+    return f"{h}h{m:02d}m" if h else f"{m}m"
+
+
+def window_row(device: str, start: datetime.datetime, end: datetime.datetime) -> str:
+    lo, hi = int(start.timestamp()), int(end.timestamp())
+    label = f"{start:%a %m-%d}"
+    rows = telemetry_cache.readings(device, lo, hi)
     if len(rows) < 2:
-        return f"{label}  {len(rows)} readings"
+        return f"| {label} | | | | {hm(hi - lo)} |"
     pairs = list(zip(rows, rows[1:]))
     area = sum((t2 - t1) * (v1 + v2) / 2 for (t1, v1), (t2, v2) in pairs)
     avg = area / (rows[-1][0] - rows[0][0])
-    gaps = [(t1, t2) for (t1, _), (t2, _) in pairs if t2 - t1 > GAP]
-    line = (
-        f"{label}  avg {f(avg):.1f}F  min {f(min(v for _, v in rows)):.1f}F"
-        f"  max {f(max(v for _, v in rows)):.1f}F"
+    edges = [rows[0][0] - lo, hi - rows[-1][0]]
+    missing = sum(t2 - t1 for (t1, _), (t2, _) in pairs if t2 - t1 > GAP) + sum(e for e in edges if e > GAP)
+    temps = [v for _, v in rows]
+    return (
+        f"| {label} | {f(avg):.1f}°F | {f(min(temps)):.1f}°F | {f(max(temps)):.1f}°F"
+        f" | {hm(missing) if missing else ''} |"
     )
-    for t1, t2 in gaps:
-        a = datetime.datetime.fromtimestamp(t1, LOCAL)
-        b = datetime.datetime.fromtimestamp(t2, LOCAL)
-        line += f"\n  gap {a:%m-%d %H:%M} -> {b:%m-%d %H:%M}"
-    return line
 
 
 def main() -> None:
@@ -58,12 +61,14 @@ def main() -> None:
     logging.basicConfig(level=max(logging.WARNING - 10 * args.verbose, logging.DEBUG))
 
     device = f"temp1_kitchen_probe{args.probe}"
+    print("| start | avg | min | max | missing |")
+    print("|---|---|---|---|---|")
     for back in range(args.days):
         end_day = args.end_date - datetime.timedelta(days=back)
         end = datetime.datetime.combine(end_day, args.end, LOCAL)
         start_day = end_day if args.start < args.end else end_day - datetime.timedelta(days=1)
         start = datetime.datetime.combine(start_day, args.start, LOCAL)
-        print(window_line(device, start, end))
+        print(window_row(device, start, end))
 
 
 if __name__ == "__main__":
