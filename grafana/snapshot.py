@@ -5,7 +5,7 @@ Only the fields named here are kept, so user identity fields never reach disk.
 
 import common
 
-ANNOTATION_PAGE = 5000
+ANNOTATION_LIMIT = 5000
 DATASOURCE_FIELDS = ("uid", "name", "type", "access", "url", "basicAuth", "isDefault", "jsonData")
 
 
@@ -55,17 +55,29 @@ def plugins(grafana: common.Grafana, board: dict, sources: list[dict]) -> list[d
 
 
 def _all_annotations(grafana: common.Grafana) -> list[dict]:
-    """Page backwards through time until nothing new arrives, so no limit truncates."""
-    seen: dict[int, dict] = {}
-    window = ""
+    """Raise the limit until the answer is shorter than it, so nothing is cut off.
+
+    Paging by time is unsafe: one long range annotation hides the rows before it.
+    """
+    limit = ANNOTATION_LIMIT
     while True:
-        page = grafana.get(f"/api/annotations?limit={ANNOTATION_PAGE}{window}")
-        fresh = [row for row in page if row["id"] not in seen]
-        if not fresh:
-            return list(seen.values())
-        seen.update({row["id"]: row for row in fresh})
-        oldest = min(row["time"] for row in seen.values())
-        window = f"&from=1&to={oldest}"
+        rows = grafana.get(f"/api/annotations?limit={limit}")
+        if len(rows) < limit:
+            return rows
+        limit *= 2
+
+
+def _require_complete(grafana: common.Grafana, tags: set[str], rows: list[dict]) -> None:
+    """Count each tag a second way, in case the server caps the listing silently."""
+    answer = grafana.get("/api/annotations/tags?limit=100000")["result"]["tags"]
+    counted = {entry["tag"]: entry["count"] for entry in answer}
+    for tag in sorted(tags):
+        listed = sum(tag in row["tags"] for row in rows)
+        if listed != counted.get(tag, 0):
+            raise RuntimeError(
+                f"{grafana.base_url}: listed {listed} annotations tagged {tag}, "
+                f"but it counts {counted.get(tag, 0)}"
+            )
 
 
 def annotation_tags(board: dict) -> set[str]:
@@ -75,6 +87,8 @@ def annotation_tags(board: dict) -> set[str]:
 
 def annotations(grafana: common.Grafana, board: dict) -> list[dict]:
     tags = annotation_tags(board)
+    listed = _all_annotations(grafana)
+    _require_complete(grafana, tags, listed)
     rows = [
         {
             "time": row["time"],
@@ -83,7 +97,7 @@ def annotations(grafana: common.Grafana, board: dict) -> list[dict]:
             "tags": sorted(row["tags"]),
             "dashboardUID": row.get("dashboardUID"),
         }
-        for row in _all_annotations(grafana)
+        for row in listed
         if row.get("dashboardUID") == common.DASHBOARD_UID or tags & set(row["tags"])
     ]
     return sorted(rows, key=lambda r: (r["time"], r["timeEnd"], r["text"], r["tags"]))
