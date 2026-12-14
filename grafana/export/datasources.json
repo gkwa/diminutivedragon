@@ -1,0 +1,19 @@
+[
+  {
+    "access": "proxy",
+    "basicAuth": false,
+    "isDefault": false,
+    "jsonData": {
+      "global_queries": [],
+      "httpHeaderName1": "X-Api-Key",
+      "pdcInjected": true
+    },
+    "name": "yesoreyeram-infinity-datasource",
+    "secureJsonFields": [
+      "httpHeaderValue1"
+    ],
+    "type": "yesoreyeram-infinity-datasource",
+    "uid": "bfm7bg1rylvcwe",
+    "url": "https://tf9febght8.execute-api.us-west-2.amazonaws.com/"
+  }
+]

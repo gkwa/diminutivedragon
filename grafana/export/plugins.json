@@ -1,0 +1,56 @@
+[
+  {
+    "core": false,
+    "id": "yesoreyeram-infinity-datasource",
+    "type": "datasource",
+    "version": "4.1.9"
+  },
+  {
+    "core": true,
+    "id": "barchart",
+    "type": "panel",
+    "version": null
+  },
+  {
+    "core": true,
+    "id": "bargauge",
+    "type": "panel",
+    "version": null
+  },
+  {
+    "core": true,
+    "id": "gauge",
+    "type": "panel",
+    "version": null
+  },
+  {
+    "core": true,
+    "id": "piechart",
+    "type": "panel",
+    "version": null
+  },
+  {
+    "core": true,
+    "id": "stat",
+    "type": "panel",
+    "version": null
+  },
+  {
+    "core": true,
+    "id": "state-timeline",
+    "type": "panel",
+    "version": null
+  },
+  {
+    "core": true,
+    "id": "table",
+    "type": "panel",
+    "version": null
+  },
+  {
+    "core": true,
+    "id": "timeseries",
+    "type": "panel",
+    "version": null
+  }
+]

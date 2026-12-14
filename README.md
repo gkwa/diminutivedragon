@@ -223,6 +223,50 @@ just destroy
 
 Removes all AWS resources and deletes local certs.
 
+## Grafana Dashboard Rebuild
+
+The committed export under `grafana/export/` can be loaded into an empty local Grafana in Docker.
+
+Docker, just, uv and AWS credentials for `us-west-2` are required.
+
+Export the live dashboard, data source settings, plugin versions and annotations.
+
+```bash
+just --justfile /Users/mtm/pdev/taylormonacelli/diminutivedragon/justfile grafana-export
+```
+
+Remove the local container, create an empty one and load the export.
+
+```bash
+just --justfile /Users/mtm/pdev/taylormonacelli/diminutivedragon/justfile grafana-rebuild
+```
+
+The dashboard is then at http://127.0.0.1:3300/d/tatmmtv with no login.
+
+Check the local copy against the export, its temperature rows against live, and live against the export.
+
+```bash
+just --justfile /Users/mtm/pdev/taylormonacelli/diminutivedragon/justfile grafana-check
+```
+
+The check prints nothing and exits 0 when everything matches.
+
+It exits 1 when the local rebuild is wrong, and 2 when only the live Grafana has changed since the last export.
+
+Remove the local container when finished.
+
+```bash
+just --justfile /Users/mtm/pdev/taylormonacelli/diminutivedragon/justfile grafana-destroy
+```
+
+The temperature data source sends an `x-api-key` header, and the rebuild reads that key from the `temp1_grafana_proxy` Lambda configuration.
+
+The key is visible to `docker inspect` while the local container exists.
+
+The temperature readings are not in the repo, so the temperature panel needs the live API Gateway, Lambda and DynamoDB table.
+
+The image and the Infinity plugin are downloaded from Docker Hub and grafana.com.
+
 ## Speeding Up Builds
 
 Two directories are volume-mounted into Docker to persist state between builds:

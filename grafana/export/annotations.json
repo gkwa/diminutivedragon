@@ -1,0 +1,7189 @@
+[
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake",
+    "time": 1777668600000,
+    "timeEnd": 1777668600000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1779430260000,
+    "timeEnd": 1779430260000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1779457500000,
+    "timeEnd": 1779457500000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "autolyse_start",
+    "time": 1779458280000,
+    "timeEnd": 1779458280000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1779463980000,
+    "timeEnd": 1779463980000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1779470760000,
+    "timeEnd": 1779470760000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "lamination",
+    "time": 1779472200000,
+    "timeEnd": 1779472200000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bulk_start",
+    "time": 1779473460000,
+    "timeEnd": 1779473460000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "oven_open",
+    "time": 1779473700000,
+    "timeEnd": 1779473700000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1779600660000,
+    "timeEnd": 1779600660000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "autolyse_mix",
+    "time": 1779634440000,
+    "timeEnd": 1779634440000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cocoa_bloom_start",
+    "time": 1779634440000,
+    "timeEnd": 1779634440000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cocoa_bloom_done",
+    "time": 1779634680000,
+    "timeEnd": 1779634680000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bulk_start",
+    "time": 1779635100000,
+    "timeEnd": 1779635100000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "autolyse_done",
+    "time": 1779640560000,
+    "timeEnd": 1779640560000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1779641460000,
+    "timeEnd": 1779641460000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "levain_mix_start",
+    "time": 1779642180000,
+    "timeEnd": 1779642180000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "levain_mix_done",
+    "time": 1779642900000,
+    "timeEnd": 1779642900000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix_done",
+    "time": 1779644580000,
+    "timeEnd": 1779644580000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "dough_containerized",
+    "time": 1779644760000,
+    "timeEnd": 1779644760000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1779646500000,
+    "timeEnd": 1779646500000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1779648300000,
+    "timeEnd": 1779648300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "lamination_start",
+    "time": 1779649920000,
+    "timeEnd": 1779649920000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "lamination_done",
+    "time": 1779650280000,
+    "timeEnd": 1779650280000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "dough_volume_start",
+    "time": 1779651960000,
+    "timeEnd": 1779651960000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "dough_volume_measured",
+    "time": 1779652260000,
+    "timeEnd": 1779652260000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1779652320000,
+    "timeEnd": 1779652320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "volume_check",
+    "time": 1779654180000,
+    "timeEnd": 1779654180000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1780025940000,
+    "timeEnd": 1780025940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1780025940000,
+    "timeEnd": 1780025940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1780025940000,
+    "timeEnd": 1780025940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1780061460000,
+    "timeEnd": 1780061460000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1780061460000,
+    "timeEnd": 1780061460000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1780061460000,
+    "timeEnd": 1780061460000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1780062360000,
+    "timeEnd": 1780062360000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1780062360000,
+    "timeEnd": 1780062360000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1780062360000,
+    "timeEnd": 1780062360000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780066680000,
+    "timeEnd": 1780066680000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780066680000,
+    "timeEnd": 1780066680000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780066680000,
+    "timeEnd": 1780066680000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780068900000,
+    "timeEnd": 1780068900000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780068900000,
+    "timeEnd": 1780068900000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780068900000,
+    "timeEnd": 1780068900000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780071780000,
+    "timeEnd": 1780071780000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780071780000,
+    "timeEnd": 1780071780000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780071780000,
+    "timeEnd": 1780071780000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780072020000,
+    "timeEnd": 1780072020000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780072020000,
+    "timeEnd": 1780072020000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780072020000,
+    "timeEnd": 1780072020000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780073820000,
+    "timeEnd": 1780073820000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780073820000,
+    "timeEnd": 1780073820000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780073820000,
+    "timeEnd": 1780073820000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780076280000,
+    "timeEnd": 1780076280000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780076280000,
+    "timeEnd": 1780076280000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780076280000,
+    "timeEnd": 1780076280000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "long_bulk_start",
+    "time": 1780076460000,
+    "timeEnd": 1780076460000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "long_bulk_start",
+    "time": 1780076460000,
+    "timeEnd": 1780076460000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "long_bulk_start",
+    "time": 1780076460000,
+    "timeEnd": 1780076460000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "pre_shape",
+    "time": 1780096380000,
+    "timeEnd": 1780096380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "pre_shape",
+    "time": 1780096380000,
+    "timeEnd": 1780096380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_proof",
+    "time": 1780098720000,
+    "timeEnd": 1780098720000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1780122360000,
+    "timeEnd": 1780122360000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1780122360000,
+    "timeEnd": 1780122360000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1780122360000,
+    "timeEnd": 1780122360000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "autolyse",
+    "time": 1780146060000,
+    "timeEnd": 1780146060000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "autolyse_start",
+    "time": 1780146060000,
+    "timeEnd": 1780146060000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "autolyse_start",
+    "time": 1780146060000,
+    "timeEnd": 1780146060000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1780153800000,
+    "timeEnd": 1780153800000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1780153800000,
+    "timeEnd": 1780153800000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1780154340000,
+    "timeEnd": 1780154340000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1780154340000,
+    "timeEnd": 1780154340000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780158300000,
+    "timeEnd": 1780158300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780160100000,
+    "timeEnd": 1780160100000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "lamination_start",
+    "time": 1780164240000,
+    "timeEnd": 1780164240000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "long_bulk_start",
+    "time": 1780166460000,
+    "timeEnd": 1780166460000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "pre_shape",
+    "time": 1780184580000,
+    "timeEnd": 1780184580000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1780186860000,
+    "timeEnd": 1780186860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1780186860000,
+    "timeEnd": 1780186860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1780211340000,
+    "timeEnd": 1780211340000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1780211340000,
+    "timeEnd": 1780211340000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1780211340000,
+    "timeEnd": 1780211340000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1780211340000,
+    "timeEnd": 1780211340000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1780240980000,
+    "timeEnd": 1780240980000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1780242240000,
+    "timeEnd": 1780242240000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1780242240000,
+    "timeEnd": 1780242240000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1780242240000,
+    "timeEnd": 1780242240000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1780242240000,
+    "timeEnd": 1780242240000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1780243740000,
+    "timeEnd": 1780243740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1780243740000,
+    "timeEnd": 1780243740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1780243740000,
+    "timeEnd": 1780243740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1780243740000,
+    "timeEnd": 1780243740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780247760000,
+    "timeEnd": 1780247760000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780247760000,
+    "timeEnd": 1780247760000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780247760000,
+    "timeEnd": 1780247760000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780247760000,
+    "timeEnd": 1780247760000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780250040000,
+    "timeEnd": 1780250040000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780250040000,
+    "timeEnd": 1780250040000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780250040000,
+    "timeEnd": 1780250040000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780250040000,
+    "timeEnd": 1780250040000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1780278360000,
+    "timeEnd": 1780278360000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1780278360000,
+    "timeEnd": 1780278360000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1780278360000,
+    "timeEnd": 1780278360000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1780278360000,
+    "timeEnd": 1780278360000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1780280940000,
+    "timeEnd": 1780280940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1780280940000,
+    "timeEnd": 1780280940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1780280940000,
+    "timeEnd": 1780280940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1780280940000,
+    "timeEnd": 1780280940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1780280940000,
+    "timeEnd": 1780280940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1780280940000,
+    "timeEnd": 1780280940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1780280940000,
+    "timeEnd": 1780280940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1780280940000,
+    "timeEnd": 1780280940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake",
+    "time": 1780347000000,
+    "timeEnd": 1780347000000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake",
+    "time": 1780347000000,
+    "timeEnd": 1780347000000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1780349400000,
+    "timeEnd": 1780349400000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1780377600000,
+    "timeEnd": 1780377600000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1780632780000,
+    "timeEnd": 1780632780000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1780678620000,
+    "timeEnd": 1780678620000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1780681440000,
+    "timeEnd": 1780681440000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780686060000,
+    "timeEnd": 1780686060000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780688340000,
+    "timeEnd": 1780688340000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780690320000,
+    "timeEnd": 1780690320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780694520000,
+    "timeEnd": 1780694520000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1780717200000,
+    "timeEnd": 1780717200000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1780720860000,
+    "timeEnd": 1780720860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1780720860000,
+    "timeEnd": 1780720860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1780779180000,
+    "timeEnd": 1780779180000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1780781340000,
+    "timeEnd": 1780781340000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1780785660000,
+    "timeEnd": 1780785660000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1780891980000,
+    "timeEnd": 1780891980000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1780936080000,
+    "timeEnd": 1780936080000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1780937220000,
+    "timeEnd": 1780937220000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780943820000,
+    "timeEnd": 1780943820000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780945860000,
+    "timeEnd": 1780945860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1780948140000,
+    "timeEnd": 1780948140000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1780967100000,
+    "timeEnd": 1780967100000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1780969860000,
+    "timeEnd": 1780969860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1780969860000,
+    "timeEnd": 1780969860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1781032140000,
+    "timeEnd": 1781032140000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1781034720000,
+    "timeEnd": 1781034720000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1781035560000,
+    "timeEnd": 1781035560000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1781057580000,
+    "timeEnd": 1781057580000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "insert_probe",
+    "time": 1781058180000,
+    "timeEnd": 1781058180000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "make_tangzhong",
+    "time": 1781065800000,
+    "timeEnd": 1781065800000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1781114280000,
+    "timeEnd": 1781114280000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1781116020000,
+    "timeEnd": 1781116020000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1781124000000,
+    "timeEnd": 1781124000000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1781124420000,
+    "timeEnd": 1781124420000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1781126220000,
+    "timeEnd": 1781126220000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1781128320000,
+    "timeEnd": 1781128320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1781146560000,
+    "timeEnd": 1781146560000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1781200380000,
+    "timeEnd": 1781200380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1781201820000,
+    "timeEnd": 1781201820000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1781206260000,
+    "timeEnd": 1781206260000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1781211060000,
+    "timeEnd": 1781211060000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1781211360000,
+    "timeEnd": 1781211360000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1781234220000,
+    "timeEnd": 1781234220000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1781234220000,
+    "timeEnd": 1781234220000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "probe_inserted",
+    "time": 1781234580000,
+    "timeEnd": 1781234580000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cook_tangzhong",
+    "time": 1781237520000,
+    "timeEnd": 1781237520000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1781277720000,
+    "timeEnd": 1781277720000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1781277720000,
+    "timeEnd": 1781277720000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "add_tangzhong",
+    "time": 1781278380000,
+    "timeEnd": 1781278380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "add_water",
+    "time": 1781278560000,
+    "timeEnd": 1781278560000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1781278920000,
+    "timeEnd": 1781278920000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1781278920000,
+    "timeEnd": 1781278920000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "probe_inserted",
+    "time": 1781279700000,
+    "timeEnd": 1781279700000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "add_salt",
+    "time": 1781283660000,
+    "timeEnd": 1781283660000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "probe_inserted",
+    "time": 1781284320000,
+    "timeEnd": 1781284320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "lamination",
+    "time": 1781286600000,
+    "timeEnd": 1781286600000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1781288340000,
+    "timeEnd": 1781288340000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "coil_fold",
+    "time": 1781290560000,
+    "timeEnd": 1781290560000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1781306640000,
+    "timeEnd": 1781306640000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1781310120000,
+    "timeEnd": 1781310120000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1781318460000,
+    "timeEnd": 1781318460000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1781367480000,
+    "timeEnd": 1781367480000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1781376360000,
+    "timeEnd": 1781376360000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1781380500000,
+    "timeEnd": 1781380500000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1781385480000,
+    "timeEnd": 1781385480000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1781387760000,
+    "timeEnd": 1781387760000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1781390340000,
+    "timeEnd": 1781390340000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1781392560000,
+    "timeEnd": 1781392560000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1781405460000,
+    "timeEnd": 1781405460000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1781405460000,
+    "timeEnd": 1781405460000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "score",
+    "time": 1781451900000,
+    "timeEnd": 1781451900000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1781451900000,
+    "timeEnd": 1781451900000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1781453520000,
+    "timeEnd": 1781453520000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1781461140000,
+    "timeEnd": 1781461140000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1781462400000,
+    "timeEnd": 1781462400000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1781462640000,
+    "timeEnd": 1781462640000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "long_bulk_start",
+    "time": 1781465160000,
+    "timeEnd": 1781465160000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1781475060000,
+    "timeEnd": 1781475060000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1781479740000,
+    "timeEnd": 1781479740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1781479740000,
+    "timeEnd": 1781479740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1781479740000,
+    "timeEnd": 1781479740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1781479740000,
+    "timeEnd": 1781479740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1781522460000,
+    "timeEnd": 1781522460000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1781522460000,
+    "timeEnd": 1781522460000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1781524200000,
+    "timeEnd": 1781524200000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1781524200000,
+    "timeEnd": 1781524200000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1781525400000,
+    "timeEnd": 1781525400000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1781531460000,
+    "timeEnd": 1781531460000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1781531460000,
+    "timeEnd": 1781531460000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1781533320000,
+    "timeEnd": 1781533320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1781533320000,
+    "timeEnd": 1781533320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1781534940000,
+    "timeEnd": 1781534940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1781534940000,
+    "timeEnd": 1781534940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1781543580000,
+    "timeEnd": 1781543580000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1781544600000,
+    "timeEnd": 1781544600000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1781629200000,
+    "timeEnd": 1781629200000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1781634960000,
+    "timeEnd": 1781634960000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1783823580000,
+    "timeEnd": 1783823580000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1783877400000,
+    "timeEnd": 1783877400000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1783879380000,
+    "timeEnd": 1783879380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1783884780000,
+    "timeEnd": 1783884780000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1783887300000,
+    "timeEnd": 1783887300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1783889700000,
+    "timeEnd": 1783889700000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1783892760000,
+    "timeEnd": 1783892760000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1783957800000,
+    "timeEnd": 1783957800000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1784074380000,
+    "timeEnd": 1784074380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1784116680000,
+    "timeEnd": 1784116680000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1784118120000,
+    "timeEnd": 1784118120000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1784119860000,
+    "timeEnd": 1784119860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1784126160000,
+    "timeEnd": 1784126160000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1784128560000,
+    "timeEnd": 1784128560000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1784130780000,
+    "timeEnd": 1784130780000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1784250600000,
+    "timeEnd": 1784250600000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1784296860000,
+    "timeEnd": 1784296860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1784298960000,
+    "timeEnd": 1784298960000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1784304240000,
+    "timeEnd": 1784304240000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1784306520000,
+    "timeEnd": 1784306520000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1784309040000,
+    "timeEnd": 1784309040000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1784313180000,
+    "timeEnd": 1784313180000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "long_bulk_start",
+    "time": 1784313360000,
+    "timeEnd": 1784313360000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1784330160000,
+    "timeEnd": 1784330160000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1784330160000,
+    "timeEnd": 1784330160000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1784510760000,
+    "timeEnd": 1784510760000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1784562360000,
+    "timeEnd": 1784562360000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1784567160000,
+    "timeEnd": 1784567160000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1784569920000,
+    "timeEnd": 1784569920000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1784572440000,
+    "timeEnd": 1784572440000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1784574840000,
+    "timeEnd": 1784574840000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1784575140000,
+    "timeEnd": 1784575140000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "long_bulk_start",
+    "time": 1784575200000,
+    "timeEnd": 1784575200000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1784590320000,
+    "timeEnd": 1784590320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1784591100000,
+    "timeEnd": 1784591100000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1784600340000,
+    "timeEnd": 1784600340000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1784645220000,
+    "timeEnd": 1784645220000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1784647020000,
+    "timeEnd": 1784647020000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1784861700000,
+    "timeEnd": 1784861700000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1784914260000,
+    "timeEnd": 1784914260000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1784915580000,
+    "timeEnd": 1784915580000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1784923380000,
+    "timeEnd": 1784923380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1784925780000,
+    "timeEnd": 1784925780000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "long_bulk_start",
+    "time": 1784928300000,
+    "timeEnd": 1784928300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1784928300000,
+    "timeEnd": 1784928300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1784939160000,
+    "timeEnd": 1784939160000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1785036720000,
+    "timeEnd": 1785036720000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1785090000000,
+    "timeEnd": 1785090000000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1785091440000,
+    "timeEnd": 1785091440000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1785096300000,
+    "timeEnd": 1785096300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1785098820000,
+    "timeEnd": 1785098820000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "long_bulk_start",
+    "time": 1785101100000,
+    "timeEnd": 1785101100000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1785101100000,
+    "timeEnd": 1785101100000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1785116280000,
+    "timeEnd": 1785116280000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1785118740000,
+    "timeEnd": 1785118740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1785118740000,
+    "timeEnd": 1785118740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1785121560000,
+    "timeEnd": 1785121560000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1785163980000,
+    "timeEnd": 1785163980000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1785173820000,
+    "timeEnd": 1785173820000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1785175260000,
+    "timeEnd": 1785175260000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1785183120000,
+    "timeEnd": 1785183120000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1785187140000,
+    "timeEnd": 1785187140000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "long_bulk_start",
+    "time": 1785187380000,
+    "timeEnd": 1785187380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1785198120000,
+    "timeEnd": 1785198120000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1785198600000,
+    "timeEnd": 1785198600000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1785246960000,
+    "timeEnd": 1785246960000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1785287460000,
+    "timeEnd": 1785287460000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1785348000000,
+    "timeEnd": 1785348000000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1785349320000,
+    "timeEnd": 1785349320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1785354300000,
+    "timeEnd": 1785354300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1785357540000,
+    "timeEnd": 1785357540000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "long_bulk_start",
+    "time": 1785360000000,
+    "timeEnd": 1785360000000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1785360000000,
+    "timeEnd": 1785360000000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1785376380000,
+    "timeEnd": 1785376380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1785377220000,
+    "timeEnd": 1785377220000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1785426000000,
+    "timeEnd": 1785426000000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1785808140000,
+    "timeEnd": 1785808140000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1785858660000,
+    "timeEnd": 1785858660000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1785860400000,
+    "timeEnd": 1785860400000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1785865260000,
+    "timeEnd": 1785865260000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "lamination",
+    "time": 1785867960000,
+    "timeEnd": 1785867960000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1785870660000,
+    "timeEnd": 1785870660000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "long_bulk_start",
+    "time": 1785870960000,
+    "timeEnd": 1785870960000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1785889860000,
+    "timeEnd": 1785889860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1785893100000,
+    "timeEnd": 1785893100000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1785893100000,
+    "timeEnd": 1785893100000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1785932340000,
+    "timeEnd": 1785932340000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1785936780000,
+    "timeEnd": 1785936780000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1785939900000,
+    "timeEnd": 1785939900000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1785983580000,
+    "timeEnd": 1785983580000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1786023600000,
+    "timeEnd": 1786023600000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1786026000000,
+    "timeEnd": 1786026000000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1786030980000,
+    "timeEnd": 1786030980000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "lamination",
+    "time": 1786033560000,
+    "timeEnd": 1786033560000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1786034100000,
+    "timeEnd": 1786034100000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1786036140000,
+    "timeEnd": 1786036140000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "long_bulk_start",
+    "time": 1786036380000,
+    "timeEnd": 1786036380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1786043940000,
+    "timeEnd": 1786043940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1786046340000,
+    "timeEnd": 1786046340000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1786046400000,
+    "timeEnd": 1786046400000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1786139220000,
+    "timeEnd": 1786139220000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1786409400000,
+    "timeEnd": 1786409400000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1786462920000,
+    "timeEnd": 1786462920000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1786464300000,
+    "timeEnd": 1786464300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "add_salt",
+    "time": 1786469580000,
+    "timeEnd": 1786469580000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "lamination_fold",
+    "time": 1786472400000,
+    "timeEnd": 1786472400000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1786477200000,
+    "timeEnd": 1786477200000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "long_bulk_start",
+    "time": 1786477620000,
+    "timeEnd": 1786477620000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1786493220000,
+    "timeEnd": 1786493220000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1786495620000,
+    "timeEnd": 1786495620000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1786496340000,
+    "timeEnd": 1786496340000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1786548840000,
+    "timeEnd": 1786548840000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1787019720000,
+    "timeEnd": 1787019720000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1787069400000,
+    "timeEnd": 1787069400000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1787070960000,
+    "timeEnd": 1787070960000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "add_salt",
+    "time": 1787076060000,
+    "timeEnd": 1787076060000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1787076840000,
+    "timeEnd": 1787076840000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "lamination_start",
+    "time": 1787079180000,
+    "timeEnd": 1787079180000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "long_bulk_start",
+    "time": 1787082720000,
+    "timeEnd": 1787082720000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1787082720000,
+    "timeEnd": 1787082720000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1787099940000,
+    "timeEnd": 1787099940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1787100900000,
+    "timeEnd": 1787100900000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1787102160000,
+    "timeEnd": 1787102160000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1787107800000,
+    "timeEnd": 1787107800000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1787146080000,
+    "timeEnd": 1787146080000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1787151960000,
+    "timeEnd": 1787151960000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1787153760000,
+    "timeEnd": 1787153760000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "add_salt",
+    "time": 1787162280000,
+    "timeEnd": 1787162280000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1787162820000,
+    "timeEnd": 1787162820000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "lamination_start",
+    "time": 1787165040000,
+    "timeEnd": 1787165040000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "long_bulk_start",
+    "time": 1787168520000,
+    "timeEnd": 1787168520000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1787168520000,
+    "timeEnd": 1787168520000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1787177100000,
+    "timeEnd": 1787177100000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1787180520000,
+    "timeEnd": 1787180520000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1787181120000,
+    "timeEnd": 1787181120000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1787199660000,
+    "timeEnd": 1787199660000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1787245200000,
+    "timeEnd": 1787245200000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1787246700000,
+    "timeEnd": 1787246700000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "add_salt",
+    "time": 1787251980000,
+    "timeEnd": 1787251980000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "lamination_start",
+    "time": 1787254560000,
+    "timeEnd": 1787254560000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1787256180000,
+    "timeEnd": 1787256180000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "long_bulk_start",
+    "time": 1787257860000,
+    "timeEnd": 1787257860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1787257860000,
+    "timeEnd": 1787257860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1787266020000,
+    "timeEnd": 1787266020000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1787267400000,
+    "timeEnd": 1787267400000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1787267400000,
+    "timeEnd": 1787267400000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1787324400000,
+    "timeEnd": 1787324400000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1787633940000,
+    "timeEnd": 1787633940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1787687280000,
+    "timeEnd": 1787687280000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1787688540000,
+    "timeEnd": 1787688540000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "add_salt",
+    "time": 1787693280000,
+    "timeEnd": 1787693280000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "lamination_start",
+    "time": 1787695620000,
+    "timeEnd": 1787695620000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1787697840000,
+    "timeEnd": 1787697840000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "long_bulk_start",
+    "time": 1787700300000,
+    "timeEnd": 1787700300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1787700300000,
+    "timeEnd": 1787700300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1787708760000,
+    "timeEnd": 1787708760000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1787710800000,
+    "timeEnd": 1787710800000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1787715840000,
+    "timeEnd": 1787715840000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "probe_inserted",
+    "time": 1787716200000,
+    "timeEnd": 1787716200000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "make_tangzhong",
+    "time": 1787724480000,
+    "timeEnd": 1787724480000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1787767320000,
+    "timeEnd": 1787767320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1787769000000,
+    "timeEnd": 1787769000000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "probe_inserted",
+    "time": 1787769900000,
+    "timeEnd": 1787769900000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "add_salt",
+    "time": 1787773740000,
+    "timeEnd": 1787773740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "probe_inserted",
+    "time": 1787774520000,
+    "timeEnd": 1787774520000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1787774520000,
+    "timeEnd": 1787774520000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1787776380000,
+    "timeEnd": 1787776380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "rotate_loaves",
+    "time": 1787777100000,
+    "timeEnd": 1787777100000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1787778780000,
+    "timeEnd": 1787778780000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "long_bulk_start",
+    "time": 1787780040000,
+    "timeEnd": 1787780040000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1787780040000,
+    "timeEnd": 1787780040000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1787790060000,
+    "timeEnd": 1787790060000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1787792700000,
+    "timeEnd": 1787792700000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1787794500000,
+    "timeEnd": 1787794500000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1787800260000,
+    "timeEnd": 1787800260000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "make_tangzhong",
+    "time": 1787801820000,
+    "timeEnd": 1787801820000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1787848740000,
+    "timeEnd": 1787848740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1787850780000,
+    "timeEnd": 1787850780000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "probe_inserted",
+    "time": 1787851680000,
+    "timeEnd": 1787851680000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "add_salt",
+    "time": 1787855400000,
+    "timeEnd": 1787855400000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1787856060000,
+    "timeEnd": 1787856060000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1787858160000,
+    "timeEnd": 1787858160000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "long_bulk_start",
+    "time": 1787861520000,
+    "timeEnd": 1787861520000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1787861520000,
+    "timeEnd": 1787861520000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1787877120000,
+    "timeEnd": 1787877120000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1787879700000,
+    "timeEnd": 1787879700000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1787880180000,
+    "timeEnd": 1787880180000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1787880960000,
+    "timeEnd": 1787880960000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1787882760000,
+    "timeEnd": 1787882760000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1787889660000,
+    "timeEnd": 1787889660000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_done",
+    "time": 1787959020000,
+    "timeEnd": 1787959020000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1787959260000,
+    "timeEnd": 1787959260000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1787961900000,
+    "timeEnd": 1787961900000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1787965320000,
+    "timeEnd": 1787965320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1787970240000,
+    "timeEnd": 1787970240000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1790549820000,
+    "timeEnd": 1790549820000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1790607840000,
+    "timeEnd": 1790607840000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1790610720000,
+    "timeEnd": 1790610720000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1790616180000,
+    "timeEnd": 1790616180000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "lamination_start",
+    "time": 1790619000000,
+    "timeEnd": 1790619000000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1790623140000,
+    "timeEnd": 1790623140000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1790649300000,
+    "timeEnd": 1790649300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1790649300000,
+    "timeEnd": 1790649300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1790722680000,
+    "timeEnd": 1790722680000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1790726640000,
+    "timeEnd": 1790726640000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1790816340000,
+    "timeEnd": 1790816340000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1790874180000,
+    "timeEnd": 1790874180000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1790878320000,
+    "timeEnd": 1790878320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1790880780000,
+    "timeEnd": 1790880780000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1790884920000,
+    "timeEnd": 1790884920000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1790913960000,
+    "timeEnd": 1790913960000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1790914140000,
+    "timeEnd": 1790914140000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1790991180000,
+    "timeEnd": 1790991180000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1791022800000,
+    "timeEnd": 1791022800000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1791045480000,
+    "timeEnd": 1791045480000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1791050040000,
+    "timeEnd": 1791050040000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1791052860000,
+    "timeEnd": 1791052860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1791056880000,
+    "timeEnd": 1791056880000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1791080820000,
+    "timeEnd": 1791080820000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1791080940000,
+    "timeEnd": 1791080940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1791252120000,
+    "timeEnd": 1791252120000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1791286500000,
+    "timeEnd": 1791286500000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1791304320000,
+    "timeEnd": 1791304320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1791309540000,
+    "timeEnd": 1791309540000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1791311700000,
+    "timeEnd": 1791311700000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1791314400000,
+    "timeEnd": 1791314400000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1791333300000,
+    "timeEnd": 1791333300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1791333480000,
+    "timeEnd": 1791333480000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1791346500000,
+    "timeEnd": 1791346500000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1791384900000,
+    "timeEnd": 1791384900000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1791391620000,
+    "timeEnd": 1791391620000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1791395940000,
+    "timeEnd": 1791395940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1791398760000,
+    "timeEnd": 1791398760000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1791403200000,
+    "timeEnd": 1791403200000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1791421380000,
+    "timeEnd": 1791421380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1791421920000,
+    "timeEnd": 1791421920000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1791424080000,
+    "timeEnd": 1791424080000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1791433740000,
+    "timeEnd": 1791433740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1791468000000,
+    "timeEnd": 1791468000000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1791480420000,
+    "timeEnd": 1791480420000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1791487620000,
+    "timeEnd": 1791487620000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1791489720000,
+    "timeEnd": 1791489720000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1791494100000,
+    "timeEnd": 1791494100000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1791506220000,
+    "timeEnd": 1791506220000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1791594300000,
+    "timeEnd": 1791594300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1791597060000,
+    "timeEnd": 1791597060000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1791692100000,
+    "timeEnd": 1791692100000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1791751020000,
+    "timeEnd": 1791751020000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1791753660000,
+    "timeEnd": 1791753660000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1791759060000,
+    "timeEnd": 1791759060000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1791761940000,
+    "timeEnd": 1791761940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1791766380000,
+    "timeEnd": 1791766380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1791771840000,
+    "timeEnd": 1791771840000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1791785520000,
+    "timeEnd": 1791785520000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1791785760000,
+    "timeEnd": 1791785760000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1791829860000,
+    "timeEnd": 1791829860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1791831840000,
+    "timeEnd": 1791831840000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1791833100000,
+    "timeEnd": 1791833100000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1791837060000,
+    "timeEnd": 1791837060000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1791840120000,
+    "timeEnd": 1791840120000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1791845880000,
+    "timeEnd": 1791845880000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1791849660000,
+    "timeEnd": 1791849660000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1791865440000,
+    "timeEnd": 1791865440000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1791866100000,
+    "timeEnd": 1791866100000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1791904080000,
+    "timeEnd": 1791904080000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1791909240000,
+    "timeEnd": 1791909240000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1791911580000,
+    "timeEnd": 1791911580000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1791915780000,
+    "timeEnd": 1791915780000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1791936000000,
+    "timeEnd": 1791936000000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1791941400000,
+    "timeEnd": 1791941400000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1791943140000,
+    "timeEnd": 1791943140000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1791988800000,
+    "timeEnd": 1791988800000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1792020000000,
+    "timeEnd": 1792020000000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1792078800000,
+    "timeEnd": 1792078800000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792083600000,
+    "timeEnd": 1792083600000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792085880000,
+    "timeEnd": 1792085880000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1792116180000,
+    "timeEnd": 1792116180000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1792116300000,
+    "timeEnd": 1792116300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1792116660000,
+    "timeEnd": 1792116660000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1792162860000,
+    "timeEnd": 1792162860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1792172700000,
+    "timeEnd": 1792172700000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1792175520000,
+    "timeEnd": 1792175520000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792180380000,
+    "timeEnd": 1792180380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792183020000,
+    "timeEnd": 1792183020000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792187520000,
+    "timeEnd": 1792187520000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1792195860000,
+    "timeEnd": 1792195860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1792200960000,
+    "timeEnd": 1792200960000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1792264200000,
+    "timeEnd": 1792264200000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1792264200000,
+    "timeEnd": 1792264200000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792273020000,
+    "timeEnd": 1792273020000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792273020000,
+    "timeEnd": 1792273020000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1792291500000,
+    "timeEnd": 1792291500000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1792294020000,
+    "timeEnd": 1792294020000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1792295700000,
+    "timeEnd": 1792295700000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1792335000000,
+    "timeEnd": 1792335000000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1792345740000,
+    "timeEnd": 1792345740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792350600000,
+    "timeEnd": 1792350600000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792353000000,
+    "timeEnd": 1792353000000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792357080000,
+    "timeEnd": 1792357080000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1792375020000,
+    "timeEnd": 1792375020000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1792375320000,
+    "timeEnd": 1792375320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1792381260000,
+    "timeEnd": 1792381260000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1792435860000,
+    "timeEnd": 1792435860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1792440660000,
+    "timeEnd": 1792440660000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792445460000,
+    "timeEnd": 1792445460000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792445460000,
+    "timeEnd": 1792445460000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792447800000,
+    "timeEnd": 1792447800000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1792454220000,
+    "timeEnd": 1792454220000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792454580000,
+    "timeEnd": 1792454580000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1792511580000,
+    "timeEnd": 1792511580000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792522500000,
+    "timeEnd": 1792522500000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792525320000,
+    "timeEnd": 1792525320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792529700000,
+    "timeEnd": 1792529700000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1792540380000,
+    "timeEnd": 1792540380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1792594620000,
+    "timeEnd": 1792594620000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792600620000,
+    "timeEnd": 1792600620000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1792632660000,
+    "timeEnd": 1792632660000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1792632660000,
+    "timeEnd": 1792632660000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1792722900000,
+    "timeEnd": 1792722900000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1792791000000,
+    "timeEnd": 1792791000000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1792791900000,
+    "timeEnd": 1792791900000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792800600000,
+    "timeEnd": 1792800600000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792803300000,
+    "timeEnd": 1792803300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1792804920000,
+    "timeEnd": 1792804920000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792807140000,
+    "timeEnd": 1792807140000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1792831380000,
+    "timeEnd": 1792831380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1792831380000,
+    "timeEnd": 1792831380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1792858320000,
+    "timeEnd": 1792858320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1792860900000,
+    "timeEnd": 1792860900000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792879440000,
+    "timeEnd": 1792879440000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1792883760000,
+    "timeEnd": 1792883760000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1792908600000,
+    "timeEnd": 1792908600000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1792908600000,
+    "timeEnd": 1792908600000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1792951980000,
+    "timeEnd": 1792951980000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792956840000,
+    "timeEnd": 1792956840000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1792965360000,
+    "timeEnd": 1792965360000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1792966980000,
+    "timeEnd": 1792966980000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1792984020000,
+    "timeEnd": 1792984020000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1793032740000,
+    "timeEnd": 1793032740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1793034000000,
+    "timeEnd": 1793034000000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1793038800000,
+    "timeEnd": 1793038800000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1793042340000,
+    "timeEnd": 1793042340000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1793050980000,
+    "timeEnd": 1793050980000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1793076660000,
+    "timeEnd": 1793076660000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1793076660000,
+    "timeEnd": 1793076660000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1793116800000,
+    "timeEnd": 1793116800000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1793224020000,
+    "timeEnd": 1793224020000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1793275800000,
+    "timeEnd": 1793275800000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1793293980000,
+    "timeEnd": 1793293980000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1793298300000,
+    "timeEnd": 1793298300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1793302680000,
+    "timeEnd": 1793302680000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1793324100000,
+    "timeEnd": 1793324100000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1793339700000,
+    "timeEnd": 1793339700000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1793339700000,
+    "timeEnd": 1793339700000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1793376960000,
+    "timeEnd": 1793376960000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1793380080000,
+    "timeEnd": 1793380080000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1793382900000,
+    "timeEnd": 1793382900000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1793384400000,
+    "timeEnd": 1793384400000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1793387700000,
+    "timeEnd": 1793387700000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1793395320000,
+    "timeEnd": 1793395320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1793409720000,
+    "timeEnd": 1793409720000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1793419380000,
+    "timeEnd": 1793419380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1793419380000,
+    "timeEnd": 1793419380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1793469600000,
+    "timeEnd": 1793469600000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1793470980000,
+    "timeEnd": 1793470980000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1793478000000,
+    "timeEnd": 1793478000000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1793486220000,
+    "timeEnd": 1793486220000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1793499600000,
+    "timeEnd": 1793499600000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1793508240000,
+    "timeEnd": 1793508240000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1793509980000,
+    "timeEnd": 1793509980000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1793509980000,
+    "timeEnd": 1793509980000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1793556780000,
+    "timeEnd": 1793556780000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1793561100000,
+    "timeEnd": 1793561100000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1793563560000,
+    "timeEnd": 1793563560000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1793566440000,
+    "timeEnd": 1793566440000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1793571060000,
+    "timeEnd": 1793571060000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1793587620000,
+    "timeEnd": 1793587620000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1793590020000,
+    "timeEnd": 1793590020000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1793590260000,
+    "timeEnd": 1793590260000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1793629920000,
+    "timeEnd": 1793629920000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1793650320000,
+    "timeEnd": 1793650320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1793651160000,
+    "timeEnd": 1793651160000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1793652540000,
+    "timeEnd": 1793652540000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1793659380000,
+    "timeEnd": 1793659380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1793664300000,
+    "timeEnd": 1793664300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1793693160000,
+    "timeEnd": 1793693160000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1793693160000,
+    "timeEnd": 1793693160000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1793724240000,
+    "timeEnd": 1793724240000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1793730540000,
+    "timeEnd": 1793730540000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1793734260000,
+    "timeEnd": 1793734260000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1793737920000,
+    "timeEnd": 1793737920000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1793740860000,
+    "timeEnd": 1793740860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1793764320000,
+    "timeEnd": 1793764320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1793764320000,
+    "timeEnd": 1793764320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1793765880000,
+    "timeEnd": 1793765880000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1793808960000,
+    "timeEnd": 1793808960000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1793814960000,
+    "timeEnd": 1793814960000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "lamination_fold",
+    "time": 1793818200000,
+    "timeEnd": 1793818200000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1793822940000,
+    "timeEnd": 1793822940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1793836740000,
+    "timeEnd": 1793836740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1793846160000,
+    "timeEnd": 1793846160000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1793848620000,
+    "timeEnd": 1793848620000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1793848620000,
+    "timeEnd": 1793848620000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1793886840000,
+    "timeEnd": 1793886840000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1793895540000,
+    "timeEnd": 1793895540000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1793900160000,
+    "timeEnd": 1793900160000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "lamination_fold",
+    "time": 1793902500000,
+    "timeEnd": 1793902500000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1793910600000,
+    "timeEnd": 1793910600000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1793923680000,
+    "timeEnd": 1793923680000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1793931840000,
+    "timeEnd": 1793931840000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1793933820000,
+    "timeEnd": 1793933820000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1793934480000,
+    "timeEnd": 1793934480000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1793990520000,
+    "timeEnd": 1793990520000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1793995440000,
+    "timeEnd": 1793995440000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1794000900000,
+    "timeEnd": 1794000900000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "lamination_fold",
+    "time": 1794003660000,
+    "timeEnd": 1794003660000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1794008520000,
+    "timeEnd": 1794008520000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1794031980000,
+    "timeEnd": 1794031980000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1794034020000,
+    "timeEnd": 1794034020000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1794100860000,
+    "timeEnd": 1794100860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "starter_peaked",
+    "time": 1794165060000,
+    "timeEnd": 1794165060000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1794167040000,
+    "timeEnd": 1794167040000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1794171480000,
+    "timeEnd": 1794171480000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1794173880000,
+    "timeEnd": 1794173880000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1794178620000,
+    "timeEnd": 1794178620000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1794205140000,
+    "timeEnd": 1794205140000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1794205140000,
+    "timeEnd": 1794205140000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1794252900000,
+    "timeEnd": 1794252900000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1794326220000,
+    "timeEnd": 1794326220000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1794331260000,
+    "timeEnd": 1794331260000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1794334140000,
+    "timeEnd": 1794334140000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1794339000000,
+    "timeEnd": 1794339000000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1794350940000,
+    "timeEnd": 1794350940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1794364080000,
+    "timeEnd": 1794364080000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1794367500000,
+    "timeEnd": 1794367500000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1794413280000,
+    "timeEnd": 1794413280000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1794420180000,
+    "timeEnd": 1794420180000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1794423720000,
+    "timeEnd": 1794423720000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1794427740000,
+    "timeEnd": 1794427740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1794439860000,
+    "timeEnd": 1794439860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1794524340000,
+    "timeEnd": 1794524340000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1794595440000,
+    "timeEnd": 1794595440000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1794600240000,
+    "timeEnd": 1794600240000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1794603780000,
+    "timeEnd": 1794603780000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1794608580000,
+    "timeEnd": 1794608580000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1794611820000,
+    "timeEnd": 1794611820000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1794628740000,
+    "timeEnd": 1794628740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1794631620000,
+    "timeEnd": 1794631620000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1794680520000,
+    "timeEnd": 1794680520000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1794685680000,
+    "timeEnd": 1794685680000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1794685740000,
+    "timeEnd": 1794685740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1794689700000,
+    "timeEnd": 1794689700000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1794716160000,
+    "timeEnd": 1794716160000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1794719160000,
+    "timeEnd": 1794719160000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1794768960000,
+    "timeEnd": 1794768960000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "lid_off",
+    "time": 1794770820000,
+    "timeEnd": 1794770820000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1794775320000,
+    "timeEnd": 1794775320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1794789300000,
+    "timeEnd": 1794789300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1794857700000,
+    "timeEnd": 1794857700000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1794862320000,
+    "timeEnd": 1794862320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1794863580000,
+    "timeEnd": 1794863580000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1794865380000,
+    "timeEnd": 1794865380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1794891540000,
+    "timeEnd": 1794891540000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1794891720000,
+    "timeEnd": 1794891720000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1794938400000,
+    "timeEnd": 1794938400000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1794943320000,
+    "timeEnd": 1794943320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1794949500000,
+    "timeEnd": 1794949500000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1794950580000,
+    "timeEnd": 1794950580000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1794957900000,
+    "timeEnd": 1794957900000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1794977520000,
+    "timeEnd": 1794977520000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1794991980000,
+    "timeEnd": 1794991980000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1795006800000,
+    "timeEnd": 1795006800000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1795036440000,
+    "timeEnd": 1795036440000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1795041360000,
+    "timeEnd": 1795041360000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1795050300000,
+    "timeEnd": 1795050300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1795071660000,
+    "timeEnd": 1795071660000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1795117080000,
+    "timeEnd": 1795117080000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1795212360000,
+    "timeEnd": 1795212360000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1795305000000,
+    "timeEnd": 1795305000000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1795309680000,
+    "timeEnd": 1795309680000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1795317120000,
+    "timeEnd": 1795317120000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1795322040000,
+    "timeEnd": 1795322040000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1795367820000,
+    "timeEnd": 1795367820000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1795368240000,
+    "timeEnd": 1795368240000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1795382160000,
+    "timeEnd": 1795382160000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1795468020000,
+    "timeEnd": 1795468020000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1795469400000,
+    "timeEnd": 1795469400000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1795472280000,
+    "timeEnd": 1795472280000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1795473960000,
+    "timeEnd": 1795473960000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1795485180000,
+    "timeEnd": 1795485180000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1795505340000,
+    "timeEnd": 1795505340000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1795553640000,
+    "timeEnd": 1795553640000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1795555980000,
+    "timeEnd": 1795555980000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1795561380000,
+    "timeEnd": 1795561380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1795567560000,
+    "timeEnd": 1795567560000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1795583280000,
+    "timeEnd": 1795583280000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1795595220000,
+    "timeEnd": 1795595220000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1795614300000,
+    "timeEnd": 1795614300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1795617060000,
+    "timeEnd": 1795617060000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1795622100000,
+    "timeEnd": 1795622100000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1795628460000,
+    "timeEnd": 1795628460000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1795633380000,
+    "timeEnd": 1795633380000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1795633860000,
+    "timeEnd": 1795633860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1795641420000,
+    "timeEnd": 1795641420000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1795665300000,
+    "timeEnd": 1795665300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1795727100000,
+    "timeEnd": 1795727100000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1795730340000,
+    "timeEnd": 1795730340000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1795730640000,
+    "timeEnd": 1795730640000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1795764300000,
+    "timeEnd": 1795764300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1795801740000,
+    "timeEnd": 1795801740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1795806540000,
+    "timeEnd": 1795806540000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "lamination_fold",
+    "time": 1795813860000,
+    "timeEnd": 1795813860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1795840740000,
+    "timeEnd": 1795840740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1795843500000,
+    "timeEnd": 1795843500000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "preshape",
+    "time": 1795846320000,
+    "timeEnd": 1795846320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1795849320000,
+    "timeEnd": 1795849320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1795914420000,
+    "timeEnd": 1795914420000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1795990440000,
+    "timeEnd": 1795990440000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1796068740000,
+    "timeEnd": 1796068740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1796071020000,
+    "timeEnd": 1796071020000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1796073060000,
+    "timeEnd": 1796073060000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1796109120000,
+    "timeEnd": 1796109120000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1796109360000,
+    "timeEnd": 1796109360000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1796149740000,
+    "timeEnd": 1796149740000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1796156640000,
+    "timeEnd": 1796156640000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "lamination_fold",
+    "time": 1796162820000,
+    "timeEnd": 1796162820000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1796187720000,
+    "timeEnd": 1796187720000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1796194560000,
+    "timeEnd": 1796194560000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1796214300000,
+    "timeEnd": 1796214300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1796221200000,
+    "timeEnd": 1796221200000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1796239860000,
+    "timeEnd": 1796239860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1796327340000,
+    "timeEnd": 1796327340000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1796331540000,
+    "timeEnd": 1796331540000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1796333640000,
+    "timeEnd": 1796333640000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1796371980000,
+    "timeEnd": 1796371980000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1796371980000,
+    "timeEnd": 1796371980000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1796437620000,
+    "timeEnd": 1796437620000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1796504400000,
+    "timeEnd": 1796504400000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1796587680000,
+    "timeEnd": 1796587680000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1796588700000,
+    "timeEnd": 1796588700000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1796593140000,
+    "timeEnd": 1796593140000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1796595300000,
+    "timeEnd": 1796595300000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1796625240000,
+    "timeEnd": 1796625240000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1796625420000,
+    "timeEnd": 1796625420000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1796656800000,
+    "timeEnd": 1796656800000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1796663940000,
+    "timeEnd": 1796663940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1796667000000,
+    "timeEnd": 1796667000000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1796667780000,
+    "timeEnd": 1796667780000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_start",
+    "time": 1796701680000,
+    "timeEnd": 1796701680000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1796707680000,
+    "timeEnd": 1796707680000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1796708040000,
+    "timeEnd": 1796708040000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1796753940000,
+    "timeEnd": 1796753940000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1796759040000,
+    "timeEnd": 1796759040000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1796762460000,
+    "timeEnd": 1796762460000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1796771280000,
+    "timeEnd": 1796771280000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1796799240000,
+    "timeEnd": 1796799240000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1796799240000,
+    "timeEnd": 1796799240000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "bake_done",
+    "time": 1796816160000,
+    "timeEnd": 1796816160000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1796843340000,
+    "timeEnd": 1796843340000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1796923620000,
+    "timeEnd": 1796923620000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1796928660000,
+    "timeEnd": 1796928660000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1796930280000,
+    "timeEnd": 1796930280000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1796934540000,
+    "timeEnd": 1796934540000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1796950500000,
+    "timeEnd": 1796950500000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1796970360000,
+    "timeEnd": 1796970360000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1797014160000,
+    "timeEnd": 1797014160000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1797016140000,
+    "timeEnd": 1797016140000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1797021060000,
+    "timeEnd": 1797021060000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "stretch_fold",
+    "time": 1797024120000,
+    "timeEnd": 1797024120000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "shape",
+    "time": 1797061860000,
+    "timeEnd": 1797061860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "cold_retard_start",
+    "time": 1797062760000,
+    "timeEnd": 1797062760000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "mix",
+    "time": 1797101880000,
+    "timeEnd": 1797101880000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "annotation"
+    ],
+    "text": "feed_starter",
+    "time": 1797103440000,
+    "timeEnd": 1797103440000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "bake-12-11",
+      "bake-color-2"
+    ],
+    "text": "stretch_fold",
+    "time": 1797107160000,
+    "timeEnd": 1797107160000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "bake-12-11",
+      "bake-color-2"
+    ],
+    "text": "stretch_fold",
+    "time": 1797112320000,
+    "timeEnd": 1797112320000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "bake-12-10",
+      "bake-color-1"
+    ],
+    "text": "bake_start",
+    "time": 1797125400000,
+    "timeEnd": 1797125400000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "bake-12-10",
+      "bake-color-1"
+    ],
+    "text": "bake_done",
+    "time": 1797133140000,
+    "timeEnd": 1797133140000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "bake-12-11",
+      "bake-color-2"
+    ],
+    "text": "shape",
+    "time": 1797151860000,
+    "timeEnd": 1797151860000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "bake-12-11",
+      "bake-color-2"
+    ],
+    "text": "cold_retard_start",
+    "time": 1797152340000,
+    "timeEnd": 1797152340000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "bake-12-12",
+      "bake-color-3"
+    ],
+    "text": "mix",
+    "time": 1797187800000,
+    "timeEnd": 1797187800000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "bake-12-13",
+      "bake-color-4"
+    ],
+    "text": "feed_starter",
+    "time": 1797190140000,
+    "timeEnd": 1797190140000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "bake-12-12",
+      "bake-color-3"
+    ],
+    "text": "stretch_fold",
+    "time": 1797194400000,
+    "timeEnd": 1797194400000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "bake-12-12",
+      "bake-color-3"
+    ],
+    "text": "stretch_fold",
+    "time": 1797197880000,
+    "timeEnd": 1797197880000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "bake-12-11",
+      "bake-color-2"
+    ],
+    "text": "bake_done",
+    "time": 1797199080000,
+    "timeEnd": 1797199080000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "bake-12-12",
+      "bake-color-3"
+    ],
+    "text": "shape",
+    "time": 1797235500000,
+    "timeEnd": 1797235500000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "bake-12-12",
+      "bake-color-3"
+    ],
+    "text": "cold_retard_start",
+    "time": 1797235980000,
+    "timeEnd": 1797235980000
+  },
+  {
+    "dashboardUID": "tatmmtv",
+    "tags": [
+      "bake-12-13",
+      "bake-color-4"
+    ],
+    "text": "mix",
+    "time": 1797271320000,
+    "timeEnd": 1797271320000
+  }
+]

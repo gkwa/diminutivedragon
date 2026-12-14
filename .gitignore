@@ -10,3 +10,6 @@ terraform/terraform.tfstate.backup
 terraform/*.tfvars
 !terraform/terraform.tfvars
 terraform/*.tfplan
+
+grafana/.build/
+__pycache__/

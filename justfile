@@ -36,3 +36,15 @@ logs:
 		-v "{{justfile_directory()}}/esphome:/config" \
 		ghcr.io/esphome/esphome \
 		logs temp1.yaml --device {{device}}
+
+grafana-export:
+	@uv run --quiet --no-active --script "{{justfile_directory()}}/grafana/export.py"
+
+grafana-rebuild:
+	@uv run --quiet --no-active --script "{{justfile_directory()}}/grafana/rebuild.py"
+
+grafana-destroy:
+	@uv run --quiet --no-active --script "{{justfile_directory()}}/grafana/rebuild.py" --destroy-only
+
+grafana-check:
+	@uv run --quiet --no-active --script "{{justfile_directory()}}/grafana/check.py"
